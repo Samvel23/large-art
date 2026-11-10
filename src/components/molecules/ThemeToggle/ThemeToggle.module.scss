@@ -1,0 +1,48 @@
+.toggle {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 9px;
+  border: 1px solid var(--color-border);
+  border-radius: 30px;
+  background: var(--color-control);
+  color: var(--color-ink);
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.icon {
+  width: 15px;
+  color: var(--color-link);
+  font-size: 15px;
+  line-height: 1;
+}
+
+.track {
+  position: relative;
+  width: 27px;
+  height: 15px;
+  border-radius: 20px;
+  background: var(--color-border);
+}
+
+.thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--color-ink);
+  transition:
+    background-color 180ms ease,
+    transform 180ms ease;
+}
+
+.toggle[aria-checked="true"] .thumb {
+  background: var(--color-yellow);
+  transform: translateX(12px);
+}

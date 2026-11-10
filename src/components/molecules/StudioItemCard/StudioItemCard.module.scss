@@ -1,0 +1,115 @@
+.card {
+  min-width: 0;
+  background: var(--color-surface);
+}
+
+.imageLink {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1.1;
+  background: var(--color-raised);
+  color: var(--color-ink);
+
+  &::after {
+    position: absolute;
+    background: linear-gradient(180deg, rgb(0 0 0 / 28%), transparent 36%);
+    content: "";
+    inset: 0;
+    pointer-events: none;
+  }
+
+  &:hover .image {
+    transform: scale(1.04);
+  }
+}
+
+.image {
+  object-fit: cover;
+  transition: transform 450ms ease;
+}
+
+.number,
+.price {
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  padding: 8px 10px;
+  background: var(--color-yellow);
+  color: var(--color-accent-text);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.number {
+  left: 14px;
+}
+
+.price {
+  right: 14px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.copy {
+  display: flex;
+  min-height: 148px;
+  justify-content: space-between;
+  flex-direction: column;
+  padding: 19px;
+
+  h3 {
+    margin: 0;
+    color: var(--color-ink);
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+  }
+
+  p {
+    margin: 8px 0 0;
+    color: var(--color-muted);
+    font-size: 12px;
+    line-height: 1.65;
+  }
+}
+
+.action {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  color: var(--color-link);
+  font-size: 11px;
+  font-weight: 800;
+  text-decoration: none;
+
+  span {
+    font-size: 15px;
+  }
+}
+
+.product {
+  border: 1px solid var(--color-border);
+
+  .imageLink {
+    aspect-ratio: 0.95;
+  }
+}
+
+.blue {
+  background: var(--color-blue);
+
+  .action {
+    color: var(--color-accent-text);
+  }
+}
+
+.orange {
+  background: var(--color-orange);
+
+  .action {
+    color: #ffffff;
+  }
+}

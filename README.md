@@ -1,36 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Large Art-Studio
 
-## Getting Started
+A bilingual-ready Next.js studio website built with the App Router, TypeScript,
+Atomic Design components, and SCSS Modules.
 
-First, run the development server:
+## Run locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `src/app/` contains the home page and Photo/Video, Design/Print, Store,
+  Services, and Contacts routes.
+- `src/components/` groups UI by Atomic Design level. Each component keeps its
+  styles in a colocated SCSS Module.
+- `src/i18n/` contains the English, Armenian, and Russian dictionaries and
+  locale provider.
+- `src/theme/` contains the dark/light theme provider. The saved theme is
+  applied before the page paints and can also follow the system preference
+  until the visitor chooses a theme.
+- `src/repositories/` and `src/services/` isolate studio content and inquiry
+  submissions behind typed boundaries.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The current inquiry adapter is in-memory demo storage. Replace it with a
+database-backed implementation before using the contact form in production.
+SCSS must not use `rem` or `em` units, and TSX must not use inline styles.

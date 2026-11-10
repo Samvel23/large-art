@@ -1,0 +1,144 @@
+.header {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  min-height: 92px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 15px max(24px, calc((100vw - 1440px) / 2));
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-paper);
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.2vw, 34px);
+
+  a {
+    color: var(--color-ink);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 150ms ease;
+
+    &:hover {
+      color: var(--color-link);
+    }
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.login {
+  position: relative;
+  color: var(--color-ink);
+  font-size: 11px;
+
+  summary {
+    padding: 10px 12px;
+    border: 1px solid var(--color-border);
+    cursor: pointer;
+    font-weight: 700;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+.loginPopover {
+  position: absolute;
+  top: 45px;
+  right: 0;
+  width: 245px;
+  padding: 18px;
+  border: 1px solid var(--color-border);
+  background: var(--color-raised);
+  box-shadow: 0 10px 30px var(--color-shadow);
+
+  p {
+    margin: 0 0 14px;
+    color: var(--color-muted);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  a {
+    color: var(--color-link);
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+}
+
+.register {
+  padding: 11px 13px;
+  background: var(--color-yellow);
+  color: var(--color-accent-text);
+  font-size: 11px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  .header {
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    padding: 15px 24px;
+  }
+
+  .navigation {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    padding-top: 8px;
+  }
+}
+
+@media (max-width: 700px) {
+  .header {
+    min-height: 78px;
+    gap: 10px;
+    padding: 10px 15px;
+  }
+
+  .navigation {
+    justify-content: flex-start;
+    gap: 18px;
+    overflow-x: auto;
+    padding: 9px 0 4px;
+    scrollbar-width: none;
+    white-space: nowrap;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    a {
+      font-size: 11px;
+    }
+  }
+
+  .actions {
+    gap: 5px;
+  }
+
+  .login {
+    summary {
+      padding: 9px 8px;
+      font-size: 10px;
+    }
+  }
+
+  .register {
+    display: none;
+  }
+}

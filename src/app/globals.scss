@@ -1,0 +1,105 @@
+@use "../styles/variables" as *;
+
+:root {
+  color-scheme: dark;
+  --color-ink: #ffffff;
+  --color-paper: #121212;
+  --color-surface: #181818;
+  --color-raised: #1a1a1a;
+  --color-muted: #aaa;
+  --color-border: #333333;
+  --color-yellow: #{$color-yellow};
+  --color-orange: #{$color-orange};
+  --color-blue: #{$color-blue};
+  --color-link: #{$color-yellow};
+  --color-stamp: #{$color-yellow};
+  --color-accent-text: #121212;
+  --color-control: #1a1a1a;
+  --color-shadow: rgb(0 0 0 / 35%);
+  --font-sans: #{$font-sans};
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-ink: #{$light-color-ink};
+  --color-paper: #{$light-color-paper};
+  --color-surface: #{$light-color-surface};
+  --color-raised: #{$light-color-raised};
+  --color-muted: #{$light-color-muted};
+  --color-border: #{$light-color-border};
+  --color-yellow: #{$light-color-yellow};
+  --color-orange: #{$light-color-orange};
+  --color-blue: #{$light-color-blue};
+  --color-link: #{$light-color-link};
+  --color-stamp: #{$light-color-yellow};
+  --color-accent-text: #{$light-color-ink};
+  --color-control: #ffffff;
+  --color-shadow: rgb(17 17 17 / 12%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background-color: var(--color-paper);
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+  scrollbar-gutter: stable;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--color-link);
+  color: var(--color-accent-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
