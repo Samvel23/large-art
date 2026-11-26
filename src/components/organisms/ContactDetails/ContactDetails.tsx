@@ -13,13 +13,13 @@ export const ContactDetails = () => {
       </div>
       <div>
         <span>02</span>
-        <h2>{t("contactHoursLabel")}</h2>
-        <p>{t("contactHours")}</p>
+        <h2>{t("contactPhoneLabel")}</h2>
+        <p><a href={`tel:${t("contactPhone").replaceAll(" ", "")}`}>{t("contactPhone")}</a></p>
       </div>
       <div>
         <span>03</span>
         <h2>{t("contactEmailLabel")}</h2>
-        <a href="#inquiry">{t("contactFormTitle")}</a>
+        <p><a href={`mailto:${t("contactEmail")}`}>{t("contactEmail")}</a></p>
       </div>
     </div>
   );

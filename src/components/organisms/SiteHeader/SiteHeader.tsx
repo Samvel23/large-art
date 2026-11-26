@@ -16,6 +16,7 @@ export const SiteHeader = () => {
       <nav className={styles.navigation} aria-label={t("brandName")}>
         <Link href="/photo-video">{t("navPhoto")}</Link>
         <Link href="/design-print">{t("navDesign")}</Link>
+        <Link href="/data-matrix">{t("navDataMatrix")}</Link>
         <Link href="/store">{t("navStore")}</Link>
         <Link href="/services">{t("navServices")}</Link>
         <Link href="/contacts">{t("navContacts")}</Link>

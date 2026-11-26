@@ -12,7 +12,9 @@ const isInquiry = (value: unknown): value is IInquiry => {
     typeof inquiry.name === "string" &&
     typeof inquiry.email === "string" &&
     typeof inquiry.phone === "string" &&
-    typeof inquiry.message === "string"
+    typeof inquiry.message === "string" &&
+    (inquiry.topic === undefined || typeof inquiry.topic === "string") &&
+    (inquiry.company === undefined || typeof inquiry.company === "string")
   );
 };
 
@@ -26,14 +28,24 @@ export const createInquiry = async (value: unknown): Promise<void> => {
     email: value.email.trim(),
     phone: value.phone.trim(),
     message: value.message.trim(),
+    ...(value.topic ? { topic: value.topic.trim() } : {}),
+    ...(value.company ? { company: value.company.trim() } : {}),
   };
 
   if (
     inquiry.name.length === 0 ||
     inquiry.name.length > 120 ||
     inquiry.email.length > 254 ||
-    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inquiry.email) ||
+    (inquiry.topic === "data-matrix-printing" &&
+      inquiry.email.length === 0 &&
+      inquiry.phone.length === 0) ||
+    (inquiry.topic === "data-matrix-printing" &&
+      inquiry.email.length > 0 &&
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inquiry.email)) ||
+    (inquiry.topic !== "data-matrix-printing" &&
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inquiry.email)) ||
     inquiry.phone.length > 40 ||
+    (inquiry.topic?.length ?? 0) > 100 ||
     inquiry.message.length === 0 ||
     inquiry.message.length > 4000
   ) {

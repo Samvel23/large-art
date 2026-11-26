@@ -18,7 +18,7 @@
   p {
     margin: 0;
     color: var(--color-muted);
-    font-size: 12px;
+    font-size: 14px;
   }
 
   > a {
@@ -35,7 +35,7 @@
   padding-top: 16px;
   border-top: 1px solid var(--color-border);
   color: var(--color-muted);
-  font-size: 10px;
+  font-size: 12px;
 
   a {
     color: var(--color-muted);
@@ -44,10 +44,34 @@
 }
 
 @media (max-width: 700px) {
+  .footer {
+    padding: 28px 16px 18px;
+  }
+
   .top {
     align-items: flex-start;
     flex-direction: column;
     gap: 14px;
     padding-bottom: 20px;
+  }
+
+  .top,
+  .bottom {
+    min-width: 0;
+  }
+
+  .top p,
+  .bottom,
+  .bottom a {
+    overflow-wrap: break-word;
+  }
+
+  .top > a {
+    white-space: normal;
+  }
+
+  .bottom {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }

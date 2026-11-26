@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   background: var(--color-orange);
-  color: #121212;
+  color: var(--color-accent-text);
 }
 
 .graphic {
@@ -24,12 +24,14 @@
 
 .copy {
   display: flex;
+  min-width: 0;
   align-items: flex-start;
   justify-content: center;
   flex-direction: column;
   padding: 60px clamp(28px, 7vw, 100px);
 
   h2 {
+    overflow-wrap: break-word;
     max-width: 520px;
     margin: 0;
     font-size: clamp(38px, 5vw, 68px);
@@ -63,6 +65,7 @@
 .description {
   max-width: 480px;
   margin: 20px 0 0;
+  overflow-wrap: break-word;
   font-size: 14px;
   line-height: 1.75;
 }
@@ -73,14 +76,21 @@
   }
 
   .graphic {
-    min-height: 250px;
+    min-height: 220px;
 
     span {
-      font-size: 230px;
+      font-size: clamp(170px, 58vw, 220px);
+      letter-spacing: -20px;
     }
   }
 
   .copy {
-    padding: 45px 24px 55px;
+    padding: 44px 16px 52px;
+  }
+
+  .copy h2 {
+    font-size: clamp(36px, 10vw, 48px);
+    letter-spacing: -1.2px;
+    line-height: 1.02;
   }
 }

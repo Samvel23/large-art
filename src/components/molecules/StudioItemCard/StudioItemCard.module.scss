@@ -53,6 +53,7 @@
 
 .copy {
   display: flex;
+  min-width: 0;
   min-height: 148px;
   justify-content: space-between;
   flex-direction: column;
@@ -60,6 +61,7 @@
 
   h3 {
     margin: 0;
+    overflow-wrap: break-word;
     color: var(--color-ink);
     font-size: 18px;
     font-weight: 800;
@@ -68,6 +70,7 @@
 
   p {
     margin: 8px 0 0;
+    overflow-wrap: break-word;
     color: var(--color-muted);
     font-size: 12px;
     line-height: 1.65;
@@ -111,5 +114,25 @@
 
   .action {
     color: #ffffff;
+  }
+}
+
+@media (max-width: 700px) {
+  .copy {
+    min-height: 0;
+    padding: 17px 16px;
+
+    h3 {
+      font-size: 17px;
+      line-height: 1.25;
+    }
+
+    p {
+      line-height: 1.6;
+    }
+  }
+
+  .action {
+    margin-top: 16px;
   }
 }

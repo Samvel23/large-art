@@ -4,7 +4,7 @@
   min-height: min(660px, calc(100vh - 92px));
   align-items: center;
   overflow: hidden;
-  background: #282828;
+  background: var(--color-paper);
 }
 
 .heroImage {
@@ -29,11 +29,13 @@
 .heroContent {
   position: relative;
   z-index: 1;
+  min-width: 0;
   width: min(850px, 100%);
   padding: 82px max(24px, calc((100vw - 1440px) / 2));
   color: #ffffff;
 
   h1 {
+    overflow-wrap: break-word;
     max-width: 780px;
     margin: 20px 0 0;
     font-size: clamp(56px, 9.5vw, 128px);
@@ -59,6 +61,7 @@
 .subtitle {
   max-width: 520px;
   margin: 23px 0 0;
+  overflow-wrap: break-word;
   color: #ececec;
   font-size: 16px;
   line-height: 1.65;
@@ -71,8 +74,8 @@
   gap: 27px;
   margin-top: 30px;
   padding: 0 17px;
-  background: var(--color-orange);
-  color: #ffffff;
+  background: var(--color-yellow);
+  color: var(--color-accent-text);
   font-size: 12px;
   font-weight: 800;
   text-decoration: none;
@@ -100,6 +103,7 @@
 }
 
 .pillars {
+  min-width: 0;
   padding: 70px max(24px, calc((100vw - 1440px) / 2)) 90px;
 }
 
@@ -160,7 +164,7 @@
 
 @media (max-width: 600px) {
   .hero {
-    min-height: 580px;
+    min-height: 520px;
     align-items: flex-end;
   }
 
@@ -171,17 +175,21 @@
   }
 
   .heroContent {
-    padding: 0 22px 65px;
+    width: 100%;
+    padding: 48px 16px 56px;
 
     h1 {
-      font-size: clamp(55px, 15vw, 84px);
-      letter-spacing: -3px;
+      font-size: clamp(46px, 13vw, 72px);
+      letter-spacing: -2px;
+      line-height: 0.94;
     }
   }
 
   .subtitle {
     max-width: 400px;
-    font-size: 14px;
+    margin-top: 18px;
+    font-size: 15px;
+    line-height: 1.6;
   }
 
   .stamp {
@@ -193,7 +201,7 @@
   }
 
   .pillars {
-    padding: 48px 16px 58px;
+    padding: 44px 16px 56px;
   }
 
   .grid {

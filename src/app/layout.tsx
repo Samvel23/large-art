@@ -10,9 +10,9 @@ type TRootLayoutProps = Readonly<{
 }>;
 
 export const metadata: Metadata = {
-  title: "Large Art-Studio | Photo, Design, Print & Store",
+  title: "Large Art-Studio | Print, Design, Photo & Video in Yerevan",
   description:
-    "Photo and video production, design, print, and studio goods from Large Art-Studio in Yerevan.",
+    "Explore printing, graphic design, photography, video production and studio goods at Large Art-Studio in Yerevan.",
 };
 
 const RootLayout = ({ children }: TRootLayoutProps) => (

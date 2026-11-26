@@ -35,6 +35,8 @@ export interface IInquiry {
   email: string;
   phone: string;
   message: string;
+  topic?: string;
+  company?: string;
 }
 
 export interface IInquiryRepository {
