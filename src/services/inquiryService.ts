@@ -14,7 +14,24 @@ const isInquiry = (value: unknown): value is IInquiry => {
     typeof inquiry.phone === "string" &&
     typeof inquiry.message === "string" &&
     (inquiry.topic === undefined || typeof inquiry.topic === "string") &&
-    (inquiry.company === undefined || typeof inquiry.company === "string")
+    (inquiry.company === undefined || typeof inquiry.company === "string") &&
+    (inquiry.consent === undefined || typeof inquiry.consent === "boolean") &&
+    (inquiry.attachmentNames === undefined ||
+      (Array.isArray(inquiry.attachmentNames) &&
+        inquiry.attachmentNames.every((name) => typeof name === "string"))) &&
+    (inquiry.attachmentSizes === undefined ||
+      (Array.isArray(inquiry.attachmentSizes) &&
+        inquiry.attachmentSizes.every((size) => typeof size === "number"))) &&
+    (inquiry.attachments === undefined ||
+      (Array.isArray(inquiry.attachments) &&
+        inquiry.attachments.every((attachment) =>
+          typeof attachment === "object" &&
+          attachment !== null &&
+          typeof attachment.name === "string" &&
+          typeof attachment.type === "string" &&
+          typeof attachment.size === "number" &&
+          attachment.data instanceof ArrayBuffer
+        )))
   );
 };
 
@@ -30,6 +47,10 @@ export const createInquiry = async (value: unknown): Promise<void> => {
     message: value.message.trim(),
     ...(value.topic ? { topic: value.topic.trim() } : {}),
     ...(value.company ? { company: value.company.trim() } : {}),
+    ...(value.consent !== undefined ? { consent: value.consent } : {}),
+    ...(value.attachmentNames ? { attachmentNames: value.attachmentNames } : {}),
+    ...(value.attachmentSizes ? { attachmentSizes: value.attachmentSizes } : {}),
+    ...(value.attachments ? { attachments: value.attachments } : {}),
   };
 
   if (
@@ -46,6 +67,23 @@ export const createInquiry = async (value: unknown): Promise<void> => {
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inquiry.email)) ||
     inquiry.phone.length > 40 ||
     (inquiry.topic?.length ?? 0) > 100 ||
+    (inquiry.topic === "data-matrix-printing" && inquiry.consent !== true) ||
+    (inquiry.attachmentNames?.some((name) =>
+      name.length === 0 || name.length > 255 ||
+      !/\.(csv|pdf|rar|zip)$/i.test(name)
+    ) ?? false) ||
+    (inquiry.attachmentSizes?.some((size) =>
+      !Number.isInteger(size) || size <= 0 || size > 10 * 1024 * 1024
+    ) ?? false) ||
+    (inquiry.attachments?.some((attachment) =>
+      attachment.name.length === 0 ||
+      attachment.name.length > 255 ||
+      !/\.(csv|pdf|rar|zip)$/i.test(attachment.name) ||
+      !Number.isInteger(attachment.size) ||
+      attachment.size <= 0 ||
+      attachment.size > 10 * 1024 * 1024 ||
+      attachment.data.byteLength !== attachment.size
+    ) ?? false) ||
     inquiry.message.length === 0 ||
     inquiry.message.length > 4000
   ) {

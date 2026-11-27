@@ -17,6 +17,7 @@
   --color-control: #232428;
   --color-shadow: rgb(0 0 0 / 35%);
   --font-sans: #{$font-sans};
+  --font-fallback: #{$font-sans};
 }
 
 :root[data-theme="light"] {
@@ -63,6 +64,14 @@ body {
   transition:
     background-color 180ms ease,
     color 180ms ease;
+}
+
+html[lang="hy"] body,
+html[lang="hy"] button,
+html[lang="hy"] input,
+html[lang="hy"] textarea,
+html[lang="hy"] select {
+  font-family: var(--font-armenian), var(--font-sans), var(--font-fallback), sans-serif;
 }
 
 img,

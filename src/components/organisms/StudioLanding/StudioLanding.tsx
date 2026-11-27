@@ -40,9 +40,6 @@ export const StudioLanding = ({ pillars }: IStudioLandingProps) => {
             {t("homeAction")} <span aria-hidden="true">↓</span>
           </Link>
         </div>
-        <div className={styles.stamp} aria-hidden="true">
-          LA
-        </div>
       </section>
       <section className={styles.pillars} id="what-we-do">
         <div className={styles.sectionHeading}>

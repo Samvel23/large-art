@@ -6,6 +6,7 @@ import {
   useEffect,
   useMemo,
   useState,
+  startTransition,
   type ReactNode,
 } from "react";
 import english from "./dictionaries/en.json";
@@ -38,7 +39,15 @@ export const LocaleProvider = ({ children }: ILocaleProviderProps) => {
   const [locale, setLocale] = useState<TLocale>("en");
 
   useEffect(() => {
+    const savedLocale = window.localStorage.getItem("large-art-locale");
+    if (savedLocale === "en" || savedLocale === "hy" || savedLocale === "ru") {
+      startTransition(() => setLocale(savedLocale));
+    }
+  }, []);
+
+  useEffect(() => {
     document.documentElement.lang = locale;
+    localStorage.setItem("large-art-locale", locale);
   }, [locale]);
 
   const contextValue = useMemo<ILocaleContextValue>(

@@ -22,16 +22,6 @@ export const SiteHeader = () => {
         <Link href="/contacts">{t("navContacts")}</Link>
       </nav>
       <div className={styles.actions}>
-        <details className={styles.login}>
-          <summary>{t("login")}</summary>
-          <div className={styles.loginPopover}>
-            <p>{t("loginNote")}</p>
-            <Link href="/contacts">{t("navContacts")}</Link>
-          </div>
-        </details>
-        <Link className={styles.register} href="/contacts#inquiry">
-          {t("register")}
-        </Link>
         <LanguageSwitcher />
         <ThemeToggle />
       </div>

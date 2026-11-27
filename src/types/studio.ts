@@ -37,6 +37,17 @@ export interface IInquiry {
   message: string;
   topic?: string;
   company?: string;
+  consent?: boolean;
+  attachmentNames?: string[];
+  attachmentSizes?: number[];
+  attachments?: IInquiryAttachment[];
+}
+
+export interface IInquiryAttachment {
+  name: string;
+  type: string;
+  size: number;
+  data: ArrayBuffer;
 }
 
 export interface IInquiryRepository {

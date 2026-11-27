@@ -59,9 +59,12 @@ export const InquiryForm = ({
 
     const form = event.currentTarget;
     const formData = new FormData(form);
-    const attachmentFiles = variant === "data-matrix"
-      ? Array.from(formData.getAll("files") as File[])
-      : [];
+    const attachmentFiles =
+      variant === "data-matrix"
+        ? Array.from(formData.getAll("files") as File[]).filter(
+            (file) => file.name.length > 0,
+          )
+        : [];
     const isDataMatrix = variant === "data-matrix";
     const phoneOrEmail = String(formData.get("phoneOrEmail") ?? "");
     const email = phoneOrEmail.includes("@") ? phoneOrEmail : "";
@@ -80,20 +83,31 @@ export const InquiryForm = ({
             : "",
         ].filter(Boolean).join("\n")
       : String(formData.get("message") ?? "");
-    const inquiry = {
-      name: String(formData.get("name") ?? ""),
-      email: isDataMatrix ? email : String(formData.get("email") ?? ""),
-      phone: isDataMatrix ? phone : String(formData.get("phone") ?? ""),
-      company: isDataMatrix ? String(formData.get("company") ?? "") : undefined,
-      message,
-      topic: String(formData.get("topic") ?? ""),
-    };
-
     try {
+      let body: BodyInit;
+      if (isDataMatrix) {
+        body = formData;
+        formData.set("name", String(formData.get("name") ?? ""));
+        formData.set("email", email);
+        formData.set("phone", phone);
+        formData.set("company", String(formData.get("company") ?? ""));
+        formData.set("message", message);
+        formData.set("topic", "data-matrix-printing");
+        formData.set("consent", consentAccepted ? "true" : "false");
+      } else {
+        body = JSON.stringify({
+          name: String(formData.get("name") ?? ""),
+          email: String(formData.get("email") ?? ""),
+          phone: String(formData.get("phone") ?? ""),
+          message: String(formData.get("message") ?? ""),
+          topic: String(formData.get("topic") ?? ""),
+        });
+      }
+
       const response = await fetch("/api/inquiries", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(inquiry),
+        headers: isDataMatrix ? undefined : { "Content-Type": "application/json" },
+        body,
       });
 
       if (!response.ok) {

@@ -38,59 +38,6 @@
   gap: 12px;
 }
 
-.login {
-  position: relative;
-  color: var(--color-ink);
-  font-size: 12px;
-
-  summary {
-    padding: 10px 12px;
-    border: 1px solid var(--color-border);
-    cursor: pointer;
-    font-weight: 700;
-    list-style: none;
-  }
-
-  summary::-webkit-details-marker {
-    display: none;
-  }
-}
-
-.loginPopover {
-  position: absolute;
-  top: 45px;
-  right: 0;
-  width: 245px;
-  padding: 18px;
-  border: 1px solid var(--color-border);
-  background: var(--color-raised);
-  box-shadow: 0 10px 30px var(--color-shadow);
-
-  p {
-    margin: 0 0 14px;
-    color: var(--color-muted);
-    font-size: 13px;
-    line-height: 1.6;
-  }
-
-  a {
-    color: var(--color-link);
-    font-size: 12px;
-    font-weight: 700;
-    text-decoration: none;
-  }
-}
-
-.register {
-  padding: 11px 13px;
-  background: var(--color-yellow);
-  color: var(--color-accent-text);
-  font-size: 12px;
-  font-weight: 800;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
 @media (max-width: 1100px) {
   .header {
     flex-wrap: wrap;
@@ -101,7 +48,8 @@
   .navigation {
     order: 3;
     width: 100%;
-    justify-content: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
     padding-top: 8px;
   }
 }
@@ -121,6 +69,7 @@
     order: 3;
     width: 100%;
     justify-content: flex-start;
+    flex-wrap: nowrap;
     gap: 4px;
     overflow-x: auto;
     padding: 0;
@@ -145,17 +94,6 @@
     gap: 4px;
   }
 
-  .login {
-    summary {
-      min-height: 44px;
-      padding: 0 8px;
-      font-size: 11px;
-    }
-  }
-
-  .register {
-    display: none;
-  }
 }
 
 @media (max-width: 480px) {
@@ -179,8 +117,4 @@
     }
   }
 
-  .loginPopover {
-    right: auto;
-    left: 0;
-  }
 }

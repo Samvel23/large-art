@@ -49,7 +49,7 @@ const items: IStudioItem[] = [
     id: "studio-store-pillar",
     category: "store",
     title: {
-      en: "Studio Store",
+      en: "Store",
       hy: "Ստուդիայի խանութ",
       ru: "Магазин студии",
     },

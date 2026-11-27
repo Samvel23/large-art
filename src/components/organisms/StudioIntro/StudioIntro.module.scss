@@ -14,12 +14,16 @@
   overflow: hidden;
 
   span {
-    font-size: clamp(150px, 25vw, 360px);
-    font-weight: 900;
-    letter-spacing: -30px;
-    line-height: 0.8;
-    transform: rotate(-8deg);
+    display: none;
   }
+}
+
+.logo {
+  width: clamp(150px, 18vw, 220px);
+  height: clamp(150px, 18vw, 220px);
+  border-radius: 50%;
+  object-fit: contain;
+  filter: none;
 }
 
 .copy {
@@ -78,9 +82,9 @@
   .graphic {
     min-height: 220px;
 
-    span {
-      font-size: clamp(170px, 58vw, 220px);
-      letter-spacing: -20px;
+    .logo {
+      width: 150px;
+      height: 150px;
     }
   }
 
