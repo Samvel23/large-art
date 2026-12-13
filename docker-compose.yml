@@ -1,0 +1,18 @@
+services:
+  db:
+    image: mariadb:10.6
+    container_name: largeart-db
+    environment:
+      MARIADB_ROOT_PASSWORD: root_local
+      MARIADB_DATABASE: vipmeqoy_large_art_shop
+      MARIADB_USER: largeart
+      MARIADB_PASSWORD: largeart_local
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "3307:3306"
+    volumes:
+      - ./db/dump:/docker-entrypoint-initdb.d:ro
+      - largeart-db-data:/var/lib/mysql
+
+volumes:
+  largeart-db-data:

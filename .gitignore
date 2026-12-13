@@ -47,3 +47,7 @@ next-env.d.ts
 /.mcp.json
 /CLAUDE.md
 # <<< code-review-graph install files <<<
+
+# local database (dump contains real customer/user data — never commit)
+/db/dump/
+!.env.example
