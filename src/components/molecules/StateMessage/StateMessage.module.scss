@@ -1,0 +1,52 @@
+.page {
+  padding: 80px max(24px, calc((100vw - 1440px) / 2));
+}
+
+.state {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding: clamp(28px, 5vw, 48px);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-yellow);
+  background: var(--color-surface);
+
+  h2 {
+    margin: 0;
+    font-size: clamp(20px, 3vw, 26px);
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    line-height: 1.15;
+  }
+
+  p {
+    max-width: 56ch;
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+}
+
+.error {
+  border-left-color: var(--color-danger);
+}
+
+.action {
+  margin-top: 8px;
+
+  a,
+  button {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    padding: 0 16px;
+    border: 0;
+    background: var(--color-yellow);
+    color: var(--color-accent-text);
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 900;
+    text-decoration: none;
+  }
+}

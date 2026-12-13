@@ -33,7 +33,6 @@ export const StudioLanding = ({ pillars }: IStudioLandingProps) => {
           />
         </div>
         <div className={styles.heroContent}>
-          <p className={styles.eyebrow}>{t("homeEyebrow")}</p>
           <h1>{t("homeTitle")}</h1>
           <p className={styles.subtitle}>{t("homeSubtitle")}</p>
           <Link className={styles.heroAction} href="#what-we-do">
@@ -44,17 +43,11 @@ export const StudioLanding = ({ pillars }: IStudioLandingProps) => {
       <section className={styles.pillars} id="what-we-do">
         <div className={styles.sectionHeading}>
           <p>{t("sectionWhatWeDo")}</p>
-          <span>01 — 03</span>
         </div>
         <div className={styles.grid}>
-          <StudioItemCard item={photoPillar} index={0} />
-          {otherPillars.map((pillar, index) => (
-            <StudioItemCard
-              key={pillar.id}
-              item={pillar}
-              index={index + 1}
-              variant={index === 0 ? "blue" : "orange"}
-            />
+          <StudioItemCard item={photoPillar} />
+          {otherPillars.map((pillar) => (
+            <StudioItemCard key={pillar.id} item={pillar} />
           ))}
         </div>
       </section>

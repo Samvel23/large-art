@@ -14,6 +14,8 @@ const pageCategories: Partial<Record<TStudioPage, IStudioItem["category"][]>> = 
   services: ["service"],
 };
 
+// TODO(backend): swap mockStudioRepository for a DB/CMS-backed repository and
+// add caching/revalidation (e.g. `revalidate` tags) when real data connects.
 export const getStudioPageData = async (
   page: TStudioPage,
 ): Promise<IStudioPageData> => {

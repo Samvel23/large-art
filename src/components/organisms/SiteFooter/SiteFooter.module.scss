@@ -89,6 +89,11 @@
     overflow-wrap: break-word;
   }
 
+  .top p,
+  .bottom a {
+    display: none;
+  }
+
   .top > a {
     white-space: normal;
   }

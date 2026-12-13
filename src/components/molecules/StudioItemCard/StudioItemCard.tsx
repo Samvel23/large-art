@@ -6,26 +6,18 @@ import styles from "./StudioItemCard.module.scss";
 
 interface IStudioItemCardProps {
   item: IStudioItem;
-  index: number;
   product?: boolean;
-  variant?: "blue" | "orange";
 }
 
 export const StudioItemCard = ({
   item,
-  index,
   product = false,
-  variant,
 }: IStudioItemCardProps) => {
   const { locale, t } = useTranslation();
   const href = item.href ?? "/contacts#inquiry";
 
   return (
-    <article
-      className={`${styles.card} ${product ? styles.product : ""} ${
-        variant ? styles[variant] : ""
-      }`}
-    >
+    <article className={`${styles.card} ${product ? styles.product : ""}`}>
       <Link className={styles.imageLink} href={href} aria-label={item.title[locale]}>
         <Image
           className={styles.image}
@@ -34,7 +26,6 @@ export const StudioItemCard = ({
           fill
           sizes="(max-width: 700px) 90vw, (max-width: 1100px) 45vw, 30vw"
         />
-        <span className={styles.number}>{String(index + 1).padStart(2, "0")}</span>
         {product && item.price ? (
           <span className={styles.price}>{item.price}</span>
         ) : null}

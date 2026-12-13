@@ -1,5 +1,7 @@
 import { createInquiry } from "../../../services/inquiryService";
 
+// TODO(backend): add rate limiting, spam/bot protection (e.g. captcha token) and
+// authentication here before connecting a real database or mail provider.
 export const POST = async (request: Request): Promise<Response> => {
   let payload: unknown;
 
@@ -10,10 +12,15 @@ export const POST = async (request: Request): Promise<Response> => {
         .getAll("files")
         .filter((value): value is File => value instanceof File);
       const allowedExtensions = [".csv", ".pdf", ".rar", ".zip"];
-      const invalidFile = files.find((file) => {
-        const extension = file.name.slice(file.name.lastIndexOf(".")).toLowerCase();
-        return !allowedExtensions.includes(extension) || file.size > 10 * 1024 * 1024;
-      });
+      const totalSize = files.reduce((sum, file) => sum + file.size, 0);
+      const invalidFile =
+        files.length > 5 ||
+        totalSize > 25 * 1024 * 1024 ||
+        files.find((file) => {
+          const dot = file.name.lastIndexOf(".");
+          const extension = dot === -1 ? "" : file.name.slice(dot).toLowerCase();
+          return !allowedExtensions.includes(extension) || file.size > 10 * 1024 * 1024;
+        });
       if (invalidFile) {
         return Response.json(
           { error: "INQUIRY_INVALID: Attachment file is invalid." },

@@ -1,5 +1,6 @@
 .card {
   min-width: 0;
+  border: 1px solid var(--color-border);
   background: var(--color-surface);
 }
 
@@ -29,26 +30,19 @@
   transition: transform 450ms ease;
 }
 
-.number,
 .price {
   position: absolute;
   z-index: 1;
   top: 14px;
   padding: 8px 10px;
-  background: var(--color-yellow);
-  color: var(--color-accent-text);
-  font-size: 10px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: 11px;
   font-weight: 800;
-}
-
-.number {
-  left: 14px;
 }
 
 .price {
   right: 14px;
-  background: var(--color-paper);
-  color: var(--color-ink);
 }
 
 .copy {
@@ -94,26 +88,8 @@
 }
 
 .product {
-  border: 1px solid var(--color-border);
-
   .imageLink {
     aspect-ratio: 0.95;
-  }
-}
-
-.blue {
-  background: var(--color-blue);
-
-  .action {
-    color: var(--color-accent-text);
-  }
-}
-
-.orange {
-  background: var(--color-orange);
-
-  .action {
-    color: #ffffff;
   }
 }
 

@@ -5,6 +5,10 @@ import {
   useTranslation,
   type TTranslationKey,
 } from "../../../i18n/LocaleProvider";
+import {
+  submitInquiry,
+  submitInquiryWithAttachments,
+} from "../../../services/inquiryClientService";
 import styles from "./InquiryForm.module.scss";
 
 type TSubmissionState = "idle" | "sending" | "success" | "error";
@@ -30,6 +34,7 @@ export const InquiryForm = ({
   const [submissionState, setSubmissionState] = useState<TSubmissionState>("idle");
   const [fileError, setFileError] = useState("");
   const [consentAccepted, setConsentAccepted] = useState(false);
+  const [selectedFileNames, setSelectedFileNames] = useState<string[]>([]);
 
   const handleFileChange = (event: FormEvent<HTMLInputElement>) => {
     const input = event.currentTarget;
@@ -42,11 +47,13 @@ export const InquiryForm = ({
 
     if (invalidFile) {
       setFileError(t("dataMatrixFileError"));
+      setSelectedFileNames([]);
       input.value = "";
       return;
     }
 
     setFileError("");
+    setSelectedFileNames(files.map((file) => file.name));
   };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -84,9 +91,7 @@ export const InquiryForm = ({
         ].filter(Boolean).join("\n")
       : String(formData.get("message") ?? "");
     try {
-      let body: BodyInit;
       if (isDataMatrix) {
-        body = formData;
         formData.set("name", String(formData.get("name") ?? ""));
         formData.set("email", email);
         formData.set("phone", phone);
@@ -94,8 +99,9 @@ export const InquiryForm = ({
         formData.set("message", message);
         formData.set("topic", "data-matrix-printing");
         formData.set("consent", consentAccepted ? "true" : "false");
+        await submitInquiryWithAttachments(formData);
       } else {
-        body = JSON.stringify({
+        await submitInquiry({
           name: String(formData.get("name") ?? ""),
           email: String(formData.get("email") ?? ""),
           phone: String(formData.get("phone") ?? ""),
@@ -104,19 +110,10 @@ export const InquiryForm = ({
         });
       }
 
-      const response = await fetch("/api/inquiries", {
-        method: "POST",
-        headers: isDataMatrix ? undefined : { "Content-Type": "application/json" },
-        body,
-      });
-
-      if (!response.ok) {
-        throw new Error("Inquiry submission failed.");
-      }
-
       form.reset();
       setConsentAccepted(false);
       setFileError("");
+      setSelectedFileNames([]);
       setSubmissionState("success");
     } catch {
       setSubmissionState("error");
@@ -149,18 +146,22 @@ export const InquiryForm = ({
           <div className={styles.fieldPair}>
             <label>
               <span>{t("dataMatrixCodeType")}</span>
-              <select name="codeType" defaultValue="ecc200">
-                <option value="ecc200">{t("dataMatrixCodeTypeEcc200")}</option>
-                <option value="gs1">{t("dataMatrixCodeTypeGs1")}</option>
-              </select>
+              <div className={styles.selectWrap}>
+                <select name="codeType" defaultValue="ecc200">
+                  <option value="ecc200">{t("dataMatrixCodeTypeEcc200")}</option>
+                  <option value="gs1">{t("dataMatrixCodeTypeGs1")}</option>
+                </select>
+              </div>
             </label>
             <label>
               <span>{t("dataMatrixValueRange")}</span>
-              <select name="valueRange" defaultValue="list">
-                <option value="list">{t("dataMatrixValueRangeList")}</option>
-                <option value="repeated">{t("dataMatrixValueRangeRepeated")}</option>
-                <option value="unique">{t("dataMatrixValueRangeUnique")}</option>
-              </select>
+              <div className={styles.selectWrap}>
+                <select name="valueRange" defaultValue="list">
+                  <option value="list">{t("dataMatrixValueRangeList")}</option>
+                  <option value="repeated">{t("dataMatrixValueRangeRepeated")}</option>
+                  <option value="unique">{t("dataMatrixValueRangeUnique")}</option>
+                </select>
+              </div>
             </label>
           </div>
           <div className={styles.fieldPair}>
@@ -175,25 +176,43 @@ export const InquiryForm = ({
           </div>
           <label>
             <span>{t("dataMatrixMaterial")}</span>
-            <select name="material" defaultValue="selfAdhesivePaper">
-              <option value="selfAdhesivePaper">{t("dataMatrixMaterialPaper")}</option>
-              <option value="plasticFilm">{t("dataMatrixMaterialFilm")}</option>
-              <option value="cardboard">{t("dataMatrixMaterialCardboard")}</option>
-              <option value="other">{t("dataMatrixMaterialOther")}</option>
-            </select>
+            <div className={styles.selectWrap}>
+              <select name="material" defaultValue="selfAdhesivePaper">
+                <option value="selfAdhesivePaper">{t("dataMatrixMaterialPaper")}</option>
+                <option value="plasticFilm">{t("dataMatrixMaterialFilm")}</option>
+                <option value="cardboard">{t("dataMatrixMaterialCardboard")}</option>
+                <option value="other">{t("dataMatrixMaterialOther")}</option>
+              </select>
+            </div>
           </label>
-          <label>
-            <span>{t("dataMatrixFileLabel")}</span>
-            <input
-              className={styles.fileInput}
-              name="files"
-              type="file"
-              accept=".csv,.pdf,.rar,.zip"
-              multiple
-              onChange={handleFileChange}
-            />
-            <small>{t("dataMatrixFileHint")}</small>
-          </label>
+          <div className={styles.fileField}>
+            <span id="data-matrix-files-title">{t("dataMatrixFileLabel")}</span>
+            <div className={styles.filePicker}>
+              <input
+                className={styles.fileInput}
+                id="data-matrix-files"
+                name="files"
+                type="file"
+                aria-labelledby="data-matrix-files-title"
+                aria-describedby="data-matrix-files-hint"
+                accept=".csv,.pdf,.rar,.zip"
+                multiple
+                onChange={handleFileChange}
+              />
+              <label
+                className={styles.fileButton}
+                htmlFor="data-matrix-files"
+              >
+                {t("dataMatrixChooseFiles")}
+              </label>
+              <span className={styles.fileStatus}>
+                {selectedFileNames.length
+                  ? selectedFileNames.join(", ")
+                  : t("dataMatrixNoFile")}
+              </span>
+            </div>
+            <small id="data-matrix-files-hint">{t("dataMatrixFileHint")}</small>
+          </div>
           {fileError ? <p className={styles.error} role="alert">{fileError}</p> : null}
           <label>
             <span>{t("dataMatrixComment")}</span>

@@ -3,7 +3,7 @@ import { DataMatrixLanding } from "../../components/organisms/DataMatrixLanding/
 import { getDataMatrixLandingData } from "../../services/dataMatrixService";
 
 export const metadata: Metadata = {
-  title: "Data Matrix Printing for Labels and Packaging | Large Art-Studio",
+  title: "Data Matrix Printing for Labels and Packaging | Large-art Studio",
   description:
     "Data Matrix code printing for labels, packaging and documents, with repeat or unique codes and a sample scan before production.",
 };

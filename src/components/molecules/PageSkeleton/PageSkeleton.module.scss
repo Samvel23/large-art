@@ -1,0 +1,104 @@
+.skeleton {
+  min-height: 70vh;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.bar {
+  display: block;
+  background: linear-gradient(
+    90deg,
+    var(--color-raised) 0%,
+    var(--color-border) 50%,
+    var(--color-raised) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.hero {
+  display: grid;
+  gap: 16px;
+  padding: 70px max(24px, calc((100vw - 1440px) / 2));
+  background: var(--color-surface);
+}
+
+.title {
+  width: min(560px, 80%);
+  height: clamp(36px, 6vw, 64px);
+}
+
+.titleShort {
+  width: min(360px, 55%);
+  height: clamp(36px, 6vw, 64px);
+}
+
+.line {
+  width: min(420px, 70%);
+  height: 14px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  padding: 55px max(24px, calc((100vw - 1440px) / 2)) 85px;
+}
+
+.card {
+  display: grid;
+  gap: 14px;
+  padding-bottom: 19px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+
+  .image {
+    aspect-ratio: 1.1;
+  }
+
+  .cardTitle {
+    width: 55%;
+    height: 20px;
+    margin: 4px 19px 0;
+  }
+
+  .line {
+    margin: 0 19px;
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (max-width: 950px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .hero {
+    padding: 48px 16px 52px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    padding: 40px 16px 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    animation: none;
+  }
+}

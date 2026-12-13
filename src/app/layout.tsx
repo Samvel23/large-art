@@ -37,9 +37,9 @@ const themePreferenceScript = `(() => {
 })();`;
 
 export const metadata: Metadata = {
-  title: "Large Art-Studio | Print, Design, Photo & Video in Yerevan",
+  title: "Large-art Studio | Print, Design, Photo & Video in Yerevan",
   description:
-    "Explore printing, graphic design, photography, video production and studio goods at Large Art-Studio in Yerevan.",
+    "Explore printing, graphic design, photography, video production and studio goods at Large-art Studio in Yerevan.",
 };
 
 const RootLayout = ({ children }: TRootLayoutProps) => (

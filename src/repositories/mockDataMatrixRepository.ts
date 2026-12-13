@@ -3,6 +3,8 @@ import type {
   IDataMatrixRepository,
 } from "../types/dataMatrix";
 
+// TODO(backend): replace with a CMS/DB query for Data Matrix landing content
+// (proof points, applications, process steps). Keep IDataMatrixRepository.
 const landingData: IDataMatrixLandingData = {
   proofPoints: [
     {
@@ -14,7 +16,7 @@ const landingData: IDataMatrixLandingData = {
       },
       description: {
         en: "We prepare Data Matrix or GS1 DataMatrix codes to the specification for your order.",
-        hy: "Պատրաստում ենք Data Matrix կամ GS1 DataMatrix կոդերը՝ պատվերի տեխնիկական պահանջներին համապատասխան։",
+        hy: "Պատրաստում ենք ECC 200 կամ GS1 DataMatrix կոդերը՝ ըստ պատվերի պահանջների։",
         ru: "Подготавливаем коды Data Matrix или GS1 DataMatrix по требованиям вашего заказа.",
       },
     },
@@ -22,12 +24,12 @@ const landingData: IDataMatrixLandingData = {
       id: "variable-data",
       title: {
         en: "One code or a unique value per item",
-        hy: "Մեկ կոդ կամ յուրաքանչյուր միավորի համար՝ առանձին",
+        hy: "Մեկ կոդ կամ յուրահատուկ կոդ յուրաքանչյուր միավորի համար",
         ru: "Один код или отдельный для каждого изделия",
       },
       description: {
         en: "Use the same code across the run or supply a list for individual labels.",
-        hy: "Օգտագործիր նույն կոդը ամբողջ տպաքանակի համար կամ տրամադրիր անհատական պիտակների կոդերի ցանկը։",
+        hy: "Օգտագործեք նույն կոդը ամբողջ տպաքանակի համար կամ փոխանցեք անհատական կոդերի ցանկը։",
         ru: "Используйте один код для всего тиража или передайте список кодов для отдельных этикеток.",
       },
     },
@@ -40,7 +42,7 @@ const landingData: IDataMatrixLandingData = {
       },
       description: {
         en: "We set module size and clear space around the code for the selected print method.",
-        hy: "Ընտրված տպագրության եղանակի համար սահմանում ենք մոդուլի չափն ու կոդի շուրջ ազատ գոտին։",
+        hy: "Կոդի մոդուլի չափը և ազատ տարածքը կարգավորում ենք ըստ տպագրության եղանակի։",
         ru: "Подбираем размер модуля и свободную зону вокруг кода для выбранного способа печати.",
       },
     },
@@ -53,7 +55,7 @@ const landingData: IDataMatrixLandingData = {
       },
       description: {
         en: "We print and scan a sample so you can approve the result before the full run.",
-        hy: "Տպում և սկանավորում ենք նմուշը, որպեսզի հաստատեք արդյունքը մինչև ամբողջ տպաքանակը։",
+        hy: "Տպում և սկանավորում ենք նմուշը, որպեսզի արդյունքը հաստատեք մինչև հիմնական տպաքանակը։",
         ru: "Печатаем и сканируем образец, чтобы вы подтвердили результат до выпуска всего тиража.",
       },
     },
@@ -68,7 +70,7 @@ const landingData: IDataMatrixLandingData = {
       },
       description: {
         en: "Choose roll or sheet labels in paper or film, with a repeated code or variable codes.",
-        hy: "Ընտրիր թղթե կամ թաղանթային պիտակներ՝ գլանափաթեթով կամ թերթերով, նույն կամ փոփոխական կոդերով։",
+        hy: "Ընտրեք թղթե կամ թաղանթային պիտակներ՝ գլանափաթեթով կամ թերթերով, նույն կամ տարբեր կոդերով։",
         ru: "Выберите бумажные или плёночные этикетки в рулоне или на листе — с одинаковым или переменным кодом.",
       },
     },
@@ -81,7 +83,7 @@ const landingData: IDataMatrixLandingData = {
       },
       description: {
         en: "Place Data Matrix codes on product packaging using the agreed print process.",
-        hy: "Տեղադրիր Data Matrix կոդերը ապրանքի փաթեթավորման վրա՝ համաձայնեցված տպագրության եղանակով։",
+        hy: "Տեղադրեք Data Matrix կոդերը ապրանքի փաթեթավորման վրա՝ համաձայնեցված տպագրության եղանակով։",
         ru: "Разместите коды Data Matrix на упаковке товара выбранным способом печати.",
       },
     },
@@ -94,7 +96,7 @@ const landingData: IDataMatrixLandingData = {
       },
       description: {
         en: "Add a code to printed documents, inserts or product information cards.",
-        hy: "Ավելացրու կոդը տպագիր փաստաթղթերում, ներդիրներում կամ ապրանքի տեղեկատվական քարտերում։",
+        hy: "Ավելացրեք կոդը տպագիր փաստաթղթերում, ներդիրներում կամ ապրանքի քարտերում։",
         ru: "Добавьте код в печатные документы, вкладыши или карточки товара.",
       },
     },
@@ -107,7 +109,7 @@ const landingData: IDataMatrixLandingData = {
       },
       description: {
         en: "Send your code list when each item needs its own value.",
-        hy: "Ուղարկիր կոդերի ցանկը, եթե յուրաքանչյուր միավորի համար առանձին արժեք է պետք։",
+        hy: "Ուղարկեք կոդերի ցանկը, եթե յուրաքանչյուր միավորին անհրաժեշտ է իր արժեքը։",
         ru: "Передайте список кодов, если для каждого изделия требуется отдельное значение.",
       },
     },
@@ -117,12 +119,12 @@ const landingData: IDataMatrixLandingData = {
       id: "brief",
       title: {
         en: "Send the job details",
-        hy: "Ուղարկիր պատվերի տվյալները",
+        hy: "Ուղարկեք պատվերի տվյալները",
         ru: "Передайте данные заказа",
       },
       description: {
         en: "Tell us the code format, data source, size, material and quantity.",
-        hy: "Նշիր կոդի ձևաչափը, տվյալների աղբյուրը, չափը, նյութը և քանակը։",
+        hy: "Նշեք կոդի ձևաչափը, տվյալների աղբյուրը, չափը, նյութը և քանակը։",
         ru: "Укажите формат кода, источник данных, размер, материал и тираж.",
       },
     },
@@ -135,7 +137,7 @@ const landingData: IDataMatrixLandingData = {
       },
       description: {
         en: "We prepare the codes and place them in your artwork, or create a print layout.",
-        hy: "Պատրաստում ենք կոդերը և տեղադրում քո մակետում կամ կազմում տպագրության մակետը։",
+        hy: "Պատրաստում ենք կոդերը և տեղադրում ձեր մակետում կամ կազմում նոր տպագրական մակետ։",
         ru: "Подготавливаем коды и размещаем их в вашем макете либо создаём макет для печати.",
       },
     },
@@ -148,7 +150,7 @@ const landingData: IDataMatrixLandingData = {
       },
       description: {
         en: "We scan the sample and share it with you for approval.",
-        hy: "Սկանավորում ենք նմուշը և ուղարկում քեզ՝ հաստատման համար։",
+        hy: "Սկանավորում ենք նմուշը և ուղարկում ձեզ հաստատելու համար։",
         ru: "Сканируем образец и отправляем вам на согласование.",
       },
     },
@@ -161,7 +163,7 @@ const landingData: IDataMatrixLandingData = {
       },
       description: {
         en: "After approval, we print the agreed quantity and prepare the order for handover.",
-        hy: "Հաստատումից հետո տպում ենք համաձայնեցված քանակը և պատրաստում պատվերը հանձնելու համար։",
+        hy: "Հաստատումից հետո տպում ենք համաձայնեցված քանակը և պատրաստում պատվերը։",
         ru: "После согласования печатаем утверждённый тираж и готовим заказ к выдаче.",
       },
     },

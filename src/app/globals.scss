@@ -15,9 +15,10 @@
   --color-stamp: #{$color-yellow};
   --color-accent-text: #1e1f22;
   --color-control: #232428;
+  --color-success: #82db90;
+  --color-danger: #ff8b79;
   --color-shadow: rgb(0 0 0 / 35%);
-  --font-sans: #{$font-sans};
-  --font-fallback: #{$font-sans};
+  --font-sans-fallback: #{$font-sans};
 }
 
 :root[data-theme="light"] {
@@ -35,6 +36,8 @@
   --color-stamp: #{$light-color-link};
   --color-accent-text: #{$light-color-ink};
   --color-control: #ffffff;
+  --color-success: #1d6b32;
+  --color-danger: #b3261e;
   --color-shadow: rgb(17 17 17 / 12%);
 }
 
@@ -57,7 +60,7 @@ body {
   margin: 0;
   background-color: var(--color-paper);
   color: var(--color-ink);
-  font-family: var(--font-sans);
+  font-family: var(--font-sans), var(--font-sans-fallback), sans-serif;
   font-size: 18px;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -71,7 +74,44 @@ html[lang="hy"] button,
 html[lang="hy"] input,
 html[lang="hy"] textarea,
 html[lang="hy"] select {
-  font-family: var(--font-armenian), var(--font-sans), var(--font-fallback), sans-serif;
+  font-family: var(--font-armenian), var(--font-sans), var(--font-sans-fallback), sans-serif;
+}
+
+html[lang="hy"] h1,
+html[lang="hy"] h2 {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+
+// Armenian glyphs are ~30% wider than Latin: size so the longest word
+// ("Տպագրություն") fits the content box on one line. See docs/DESIGN_SYSTEM.md.
+html[lang="hy"] h1 {
+  font-size: clamp(34px, 5.6vw, 60px);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+}
+
+html[lang="hy"] h2 {
+  font-size: clamp(30px, 4.4vw, 46px);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1.12;
+}
+
+@media (max-width: 600px) {
+  html[lang="hy"] h1 {
+    font-size: clamp(24px, calc((100vw - 32px) / 11.5), 38px);
+    letter-spacing: -0.3px;
+    line-height: 1.12;
+  }
+
+  html[lang="hy"] h2 {
+    font-size: clamp(22px, calc((100vw - 32px) / 13), 30px);
+    letter-spacing: -0.3px;
+    line-height: 1.15;
+  }
 }
 
 img,
@@ -95,7 +135,8 @@ a {
 }
 
 button:focus-visible,
-a:focus-visible {
+a:focus-visible,
+[role="button"]:focus-visible {
   outline: 2px solid var(--color-link);
   outline-offset: 4px;
 }

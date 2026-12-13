@@ -1,5 +1,8 @@
 import type { IStudioItem, IStudioRepository } from "../types/studio";
 
+// TODO(backend): replace with a CMS/DB query (e.g. SELECT from `studio_items`
+// joined with localized titles/descriptions and image URLs). Keep the
+// IStudioRepository contract so services and UI do not change.
 const items: IStudioItem[] = [
   {
     id: "photo-video-pillar",
@@ -11,14 +14,14 @@ const items: IStudioItem[] = [
     },
     description: {
       en: "Photography, video production and editing for client projects.",
-      hy: "Լուսանկարահանում, տեսանյութերի արտադրություն և մոնտաժ՝ նախագծերի համար։",
+      hy: "Լուսանկարահանում, տեսանյութերի արտադրություն և մոնտաժ։",
       ru: "Фотосъёмка, видеопроизводство и монтаж для проектов.",
     },
     imageUrl:
       "https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=1400&q=85",
     imageAlt: {
       en: "Illustrative image for photo and video production",
-      hy: "Լուսանկարահանման և տեսանյութերի արտադրության պատկեր",
+      hy: "Լուսանկարահանում և տեսանյութերի արտադրության պատկեր",
       ru: "Иллюстрация к услугам фото- и видеопроизводства",
     },
     href: "/photo-video",
@@ -33,14 +36,14 @@ const items: IStudioItem[] = [
     },
     description: {
       en: "Graphic design, packaging and printed materials.",
-      hy: "Գրաֆիկ դիզայն, փաթեթավորում և տպագիր նյութեր։",
+      hy: "Գրաֆիկական դիզայն, փաթեթավորում և տպագիր նյութեր։",
       ru: "Графический дизайн, упаковка и печатная продукция.",
     },
     imageUrl:
       "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1400&q=85",
     imageAlt: {
       en: "Illustrative image for graphic design and printing",
-      hy: "Գրաֆիկ դիզայնի և տպագրության պատկեր",
+      hy: "Գրաֆիկական դիզայնի և տպագրության պատկեր",
       ru: "Иллюстрация к графическому дизайну и печати",
     },
     href: "/design-print",
@@ -50,19 +53,19 @@ const items: IStudioItem[] = [
     category: "store",
     title: {
       en: "Store",
-      hy: "Ստուդիայի խանութ",
-      ru: "Магазин студии",
+      hy: "Խանութ",
+      ru: "Магазин",
     },
     description: {
       en: "Books, stationery, games and gift boxes available from our showroom.",
-      hy: "Գրքեր, գրենական պիտույքներ, խաղեր և նվերների տուփեր՝ մեր ցուցասրահում։",
+      hy: "Գրքեր, պիտույքներ, խաղեր և նվերներ։",
       ru: "Книги, канцелярия, игры и подарочные наборы в нашем шоуруме.",
     },
     imageUrl:
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1400&q=85",
     imageAlt: {
       en: "Illustrative image for the studio store and showroom",
-      hy: "Ստուդիայի խանութի և ցուցասրահի պատկեր",
+      hy: "Խանութի պատկեր",
       ru: "Иллюстрация к магазину и шоуруму студии",
     },
     href: "/store",
@@ -77,14 +80,14 @@ const items: IStudioItem[] = [
     },
     description: {
       en: "Photography for products and studio projects.",
-      hy: "Ապրանքների և ստուդիական նախագծերի լուսանկարում։",
+      hy: "Ապրանքների և նախագծերի լուսանկարահանում։",
       ru: "Фотосъёмка товаров и проектов студии.",
     },
     imageUrl:
       "https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=1200&q=85",
     imageAlt: {
       en: "Illustrative image for photography services",
-      hy: "Լուսանկարահանման ծառայությունների պատկեր",
+      hy: "Լուսանկարահանման պատկեր",
       ru: "Иллюстрация к услугам фотосъёмки",
     },
   },
@@ -119,7 +122,7 @@ const items: IStudioItem[] = [
     },
     description: {
       en: "Editing and assembling footage into a finished video.",
-      hy: "Կադրերի մոնտաժ և ամբողջական տեսանյութի պատրաստում։",
+      hy: "Կադրերի մոնտաժ և պատրաստի տեսանյութ։",
       ru: "Монтаж материала и сборка готового видео.",
     },
     imageUrl:
@@ -135,19 +138,19 @@ const items: IStudioItem[] = [
     category: "design",
     title: {
       en: "Graphic design",
-      hy: "Գրաֆիկ դիզայն",
+      hy: "Գրաֆիկական դիզայն",
       ru: "Графический дизайн",
     },
     description: {
       en: "Design for printed materials, product labels and other studio projects.",
-      hy: "Դիզայն տպագիր նյութերի, ապրանքի պիտակների և ստուդիական այլ նախագծերի համար։",
+      hy: "Տպագիր նյութերի, ապրանքային պիտակների և այլ նախագծերի դիզայն։",
       ru: "Дизайн печатных материалов, этикеток и других проектов студии.",
     },
     imageUrl:
       "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=85",
     imageAlt: {
       en: "Illustrative image for graphic design services",
-      hy: "Գրաֆիկ դիզայնի ծառայությունների պատկեր",
+      hy: "Գրաֆիկական դիզայնի պատկեր",
       ru: "Иллюстрация к услугам графического дизайна",
     },
   },
@@ -161,7 +164,7 @@ const items: IStudioItem[] = [
     },
     description: {
       en: "Tell us the format, material and quantity for your print order.",
-      hy: "Նշիր տպագրության ձևաչափը, նյութը և քանակը։",
+      hy: "Նշեք տպագրության չափը, նյութը և քանակը։",
       ru: "Укажите формат, материал и тираж печатного заказа.",
     },
     imageUrl:
@@ -182,7 +185,7 @@ const items: IStudioItem[] = [
     },
     description: {
       en: "Packaging and labels prepared for your product and print requirements.",
-      hy: "Փաթեթավորում և պիտակներ՝ ապրանքի ու տպագրության պահանջներին համապատասխան։",
+      hy: "Փաթեթավորում և պիտակներ՝ ըստ ապրանքի և տպագրության պահանջների։",
       ru: "Упаковка и этикетки с учётом товара и требований к печати.",
     },
     imageUrl:
@@ -198,19 +201,19 @@ const items: IStudioItem[] = [
     category: "store",
     title: {
       en: "Studio gift boxes",
-      hy: "Ստուդիական նվերների տուփեր",
+      hy: "Նվերների տուփեր",
       ru: "Подарочные наборы студии",
     },
     description: {
       en: "Ask the showroom about the gift box options currently available.",
-      hy: "Ճշտիր ցուցասրահում՝ այս պահին ինչ նվերների տուփեր կան։",
+      hy: "Ճշտեք գրախանութում հասանելի նվերների տուփերը։",
       ru: "Уточните в шоуруме, какие подарочные наборы доступны сейчас.",
     },
     imageUrl:
       "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1200&q=85",
     imageAlt: {
       en: "Illustrative image for studio gift boxes",
-      hy: "Ստուդիական նվերների տուփերի պատկեր",
+      hy: "Նվերների տուփերի պատկեր",
       ru: "Иллюстрация к подарочным наборам студии",
     },
   },
@@ -224,14 +227,14 @@ const items: IStudioItem[] = [
     },
     description: {
       en: "Ask the showroom about books currently available in the store.",
-      hy: "Ճշտիր ցուցասրահում՝ այս պահին ինչ գրքեր կան խանութում։",
+      hy: "Ճշտեք գրախանութում հասանելի գրքերը։",
       ru: "Уточните в шоуруме, какие книги сейчас есть в продаже.",
     },
     imageUrl:
       "https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&w=1200&q=85",
     imageAlt: {
       en: "Illustrative image for books in the studio store",
-      hy: "Ստուդիայի խանութի գրքերի պատկեր",
+      hy: "Գրքերի պատկեր",
       ru: "Иллюстрация к книгам в магазине студии",
     },
   },
@@ -245,14 +248,14 @@ const items: IStudioItem[] = [
     },
     description: {
       en: "Ask the showroom about stationery currently available in the store.",
-      hy: "Ճշտիր ցուցասրահում՝ այս պահին ինչ գրենական պիտույքներ կան խանութում։",
+      hy: "Ճշտեք գրախանութում հասանելի գրենական պիտույքները։",
       ru: "Уточните в шоуруме, какие канцелярские товары сейчас есть в продаже.",
     },
     imageUrl:
       "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1200&q=85",
     imageAlt: {
       en: "Illustrative image for stationery in the studio store",
-      hy: "Ստուդիայի խանութի գրենական պիտույքների պատկեր",
+      hy: "Գրենական պիտույքների պատկեր",
       ru: "Иллюстрация к канцелярским товарам в магазине студии",
     },
   },
@@ -266,14 +269,14 @@ const items: IStudioItem[] = [
     },
     description: {
       en: "Ask the showroom about games currently available in the store.",
-      hy: "Ճշտիր ցուցասրահում՝ այս պահին ինչ խաղեր կան խանութում։",
+      hy: "Ճշտեք գրախանութում հասանելի խաղերը։",
       ru: "Уточните в шоуруме, какие игры сейчас есть в продаже.",
     },
     imageUrl:
       "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=1200&q=85",
     imageAlt: {
       en: "Illustrative image for games in the studio store",
-      hy: "Ստուդիայի խանութի խաղերի պատկեր",
+      hy: "Խաղերի պատկեր",
       ru: "Иллюстрация к играм в магазине студии",
     },
   },
@@ -287,7 +290,7 @@ const items: IStudioItem[] = [
     },
     description: {
       en: "Interior design and spatial presentation for your project.",
-      hy: "Ինտերիերի դիզայն և տարածքի ձևավորում՝ քո նախագծի համար։",
+      hy: "Ինտերիերի դիզայն և տարածքի ձևավորում։",
       ru: "Дизайн интерьера и оформление пространства для вашего проекта.",
     },
     imageUrl:
@@ -308,7 +311,7 @@ const items: IStudioItem[] = [
     },
     description: {
       en: "Discuss a website project with the studio team.",
-      hy: "Քննարկիր կայքի նախագիծը ստուդիայի թիմի հետ։",
+      hy: "Քննարկեք կայքի նախագիծը ստուդիայի թիմի հետ։",
       ru: "Обсудите проект сайта с командой студии.",
     },
     imageUrl:
@@ -329,7 +332,7 @@ const items: IStudioItem[] = [
     },
     description: {
       en: "Ask about finishing options for printed documents and materials.",
-      hy: "Հարցրու տպագիր փաստաթղթերի և նյութերի վերջնամշակման տարբերակների մասին։",
+      hy: "Հարցրեք տպագիր նյութերի վերջնամշակման տարբերակների մասին։",
       ru: "Уточните варианты обработки печатных документов и материалов.",
     },
     imageUrl:
@@ -350,7 +353,7 @@ const items: IStudioItem[] = [
     },
     description: {
       en: "Printed badges and name tags for teams and organisations.",
-      hy: "Տպագիր կրծքանշաններ և բեյջեր՝ թիմերի ու կազմակերպությունների համար։",
+      hy: "Տպագիր կրծքանշաններ և բեյջեր թիմերի և կազմակերպությունների համար։",
       ru: "Печатные значки и бейджи для команд и организаций.",
     },
     imageUrl:
@@ -371,7 +374,7 @@ const items: IStudioItem[] = [
     },
     description: {
       en: "Photography, filming and editing for your project.",
-      hy: "Լուսանկարահանում, տեսանկարահանում և մոնտաժ՝ քո նախագծի համար։",
+      hy: "Լուսանկարահանում, տեսանկարահանում և մոնտաժ ձեր նախագծի համար։",
       ru: "Фотосъёмка, видеосъёмка и монтаж для вашего проекта.",
     },
     imageUrl:
@@ -392,7 +395,7 @@ const items: IStudioItem[] = [
     },
     description: {
       en: "Ask about film options for windows and glass surfaces.",
-      hy: "Հարցրու պատուհանների և ապակե մակերեսների թաղանթապատման տարբերակների մասին։",
+      hy: "Հարցրեք պատուհանների և ապակե մակերեսների թաղանթապատման հնարավորությունների մասին։",
       ru: "Уточните варианты оклейки окон и стеклянных поверхностей плёнкой.",
     },
     imageUrl:
@@ -413,7 +416,7 @@ const items: IStudioItem[] = [
     },
     description: {
       en: "Contact us to ask about available studio courses.",
-      hy: "Կապվիր մեզ հետ՝ ստուդիայի հասանելի դասընթացների մասին տեղեկանալու համար։",
+      hy: "Կապվեք մեզ հետ՝ հասանելի դասընթացների մասին տեղեկանալու համար։",
       ru: "Свяжитесь с нами, чтобы узнать о доступных курсах студии.",
     },
     imageUrl:
@@ -434,7 +437,7 @@ const items: IStudioItem[] = [
     },
     description: {
       en: "Ask about printed ribbons for your project or packaging.",
-      hy: "Հարցրու նախագծի կամ փաթեթավորման համար տպագիր ժապավենների մասին։",
+      hy: "Հարցրեք նախագծի կամ փաթեթավորման համար տպագիր ժապավենների մասին։",
       ru: "Уточните возможность печати на лентах для проекта или упаковки.",
     },
     imageUrl:

@@ -19,7 +19,6 @@ export const StudioIntro = () => {
         />
       </div>
       <div className={styles.copy}>
-        <p className={styles.eyebrow}>{t("sectionStudio")}</p>
         <h2>{t("homeStudioTitle")}</h2>
         <p className={styles.description}>{t("homeStudioDescription")}</p>
         <Link href="/contacts">{t("homeStudioAction")} <span aria-hidden="true">↗</span></Link>

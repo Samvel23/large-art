@@ -36,12 +36,19 @@
     color: var(--color-ink);
     font-size: 13px;
 
-    &:focus {
+    &:focus-visible {
       border-color: var(--color-link);
+      outline: 2px solid var(--color-link);
+      outline-offset: 1px;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
     }
   }
 
-  .dataMatrixForm {
+  &.dataMatrixForm {
     gap: 16px;
     padding: 24px;
     border-radius: 16px;
@@ -94,9 +101,92 @@
     }
   }
 
+  .selectWrap {
+    position: relative;
+    min-width: 0;
+
+    &::after {
+      position: absolute;
+      top: 50%;
+      right: 16px;
+      width: 8px;
+      height: 8px;
+      border-right: 2px solid var(--color-ink);
+      border-bottom: 2px solid var(--color-ink);
+      content: "";
+      pointer-events: none;
+      transform: translateY(-65%) rotate(45deg);
+    }
+
+    select {
+      appearance: none;
+      padding-right: 42px;
+    }
+  }
+
+  .fileField {
+    display: grid;
+    min-width: 0;
+    gap: 8px;
+
+    > span {
+      color: var(--color-ink);
+      font-size: 14px;
+      font-weight: 800;
+    }
+  }
+
+  .filePicker {
+    position: relative;
+    display: grid;
+    min-width: 0;
+    justify-items: center;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-control);
+  }
+
   .fileInput {
-    padding: 8px;
+    position: absolute;
+    padding: 0;
+    border: 0;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .fileButton {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 18px;
+    border: 1px solid var(--color-ink);
+    border-radius: 6px;
+    background: var(--color-control);
+    color: var(--color-ink);
+    cursor: pointer;
     font-size: 13px;
+    font-weight: 800;
+  }
+
+  .fileInput:focus-visible + .fileButton {
+    outline: 2px solid var(--color-link);
+    outline-offset: 2px;
+  }
+
+  .fileStatus {
+    max-width: 100%;
+    color: var(--color-muted);
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    text-align: center;
   }
 
   .consent {
@@ -121,30 +211,24 @@
   }
 
   @media (max-width: 700px) {
-    .form,
-    .dataMatrixForm {
-      padding: 20px 16px;
+    gap: 16px;
+    padding: 20px 16px;
+
+    h2 {
+      overflow-wrap: break-word;
+      font-size: 26px;
+      line-height: 1.15;
     }
 
-    .form {
-      gap: 16px;
-
-      h2 {
-        overflow-wrap: break-word;
-        font-size: 26px;
-        line-height: 1.15;
-      }
-
-      input,
-      select,
-      textarea,
-      button {
-        width: 100%;
-        min-width: 0;
-      }
+    input,
+    select,
+    textarea,
+    button {
+      width: 100%;
+      min-width: 0;
     }
 
-    .dataMatrixForm {
+    &.dataMatrixForm {
       gap: 14px;
     }
 
@@ -175,20 +259,25 @@
       cursor: wait;
       opacity: 0.7;
     }
+
+    &:not(:disabled):hover {
+      filter: brightness(1.06);
+    }
   }
 }
 
 .success,
 .error {
   margin: 0;
+  font-weight: 700;
   font-size: 12px;
   line-height: 1.5;
 }
 
 .success {
-  color: #82db90;
+  color: var(--color-success);
 }
 
 .error {
-  color: #ff8b79;
+  color: var(--color-danger);
 }

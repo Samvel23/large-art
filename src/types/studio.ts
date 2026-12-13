@@ -43,6 +43,14 @@ export interface IInquiry {
   attachments?: IInquiryAttachment[];
 }
 
+export interface IInquiryPayload {
+  name: string;
+  email: string;
+  phone: string;
+  message: string;
+  topic: string;
+}
+
 export interface IInquiryAttachment {
   name: string;
   type: string;

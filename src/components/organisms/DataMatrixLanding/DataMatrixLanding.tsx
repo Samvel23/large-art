@@ -22,7 +22,6 @@ export const DataMatrixLanding = ({ data }: IDataMatrixLandingProps) => {
       <main>
         <section className={styles.hero}>
           <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}>{t("dataMatrixEyebrow")}</p>
             <h1>{t("dataMatrixTitle")}</h1>
             <p className={styles.lead}>{t("dataMatrixLead")}</p>
             <div className={styles.heroActions}>
@@ -63,7 +62,6 @@ export const DataMatrixLanding = ({ data }: IDataMatrixLandingProps) => {
         <section className={styles.applications} id="applications">
           <div className={styles.sectionHeader}>
             <div>
-              <p className={styles.sectionKicker}>01 / {t("dataMatrixSectionApplications")}</p>
               <h2>{t("dataMatrixApplicationsTitle")}</h2>
             </div>
             <p>{t("dataMatrixApplicationsIntro")}</p>
@@ -81,7 +79,6 @@ export const DataMatrixLanding = ({ data }: IDataMatrixLandingProps) => {
 
         <section className={styles.quality} id="quality">
           <div className={styles.sectionIntro}>
-            <p className={styles.sectionKicker}>02 / {t("dataMatrixSectionQuality")}</p>
             <h2>{t("dataMatrixQualityTitle")}</h2>
             <p>{t("dataMatrixQualityIntro")}</p>
           </div>
@@ -100,7 +97,6 @@ export const DataMatrixLanding = ({ data }: IDataMatrixLandingProps) => {
 
         <section className={styles.process} id="process">
           <div className={styles.processHeading}>
-            <p className={styles.sectionKicker}>03 / {t("dataMatrixSectionProcess")}</p>
             <h2>{t("dataMatrixStepsTitle")}</h2>
           </div>
           <div className={styles.processGrid}>
@@ -118,7 +114,6 @@ export const DataMatrixLanding = ({ data }: IDataMatrixLandingProps) => {
 
         <section className={styles.quote} id="quote">
           <div className={styles.quoteIntro}>
-            <p className={styles.sectionKicker}>04 / {t("dataMatrixSectionStart")}</p>
             <h2>{t("dataMatrixFormTitle")}</h2>
             <p>{t("dataMatrixFormIntro")}</p>
             <div className={styles.quoteChecklist}>
