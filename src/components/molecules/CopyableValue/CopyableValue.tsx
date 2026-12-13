@@ -8,6 +8,8 @@ interface ICopyableValueProps {
   value: string;
   /** Text copied to the clipboard when it differs from the displayed value. */
   copyText?: string;
+  /** Optional direct action shown next to the value (e.g. tel: / mailto:). */
+  action?: { href: string; label: string };
 }
 
 const writeToClipboard = async (text: string): Promise<boolean> => {
@@ -35,7 +37,7 @@ const writeToClipboard = async (text: string): Promise<boolean> => {
   }
 };
 
-export const CopyableValue = ({ value, copyText }: ICopyableValueProps) => {
+export const CopyableValue = ({ value, copyText, action }: ICopyableValueProps) => {
   const { t } = useTranslation();
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -47,11 +49,13 @@ export const CopyableValue = ({ value, copyText }: ICopyableValueProps) => {
   }, []);
 
   const handleCopy = async (event: MouseEvent<HTMLButtonElement>) => {
+    // React clears currentTarget once the handler yields, so keep it before awaiting.
+    const button = event.currentTarget;
     if (!(await writeToClipboard(copyText ?? value))) {
       // Copy blocked: select the text so the user can copy it manually.
       const selection = window.getSelection();
       const range = document.createRange();
-      range.selectNodeContents(event.currentTarget);
+      range.selectNodeContents(button);
       selection?.removeAllRanges();
       selection?.addRange(range);
       return;
@@ -76,6 +80,11 @@ export const CopyableValue = ({ value, copyText }: ICopyableValueProps) => {
       <span className={`${styles.tip} ${copied ? styles.visible : ""}`} role="status">
         {copied ? t("copied") : ""}
       </span>
+      {action ? (
+        <a className={styles.action} href={action.href}>
+          {action.label} <span aria-hidden="true">↗</span>
+        </a>
+      ) : null}
     </span>
   );
 };

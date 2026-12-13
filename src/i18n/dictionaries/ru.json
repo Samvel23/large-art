@@ -101,10 +101,10 @@
   "dataMatrixMaterialCardboard": "Картон",
   "dataMatrixMaterialOther": "Другой материал",
   "dataMatrixFileLabel": "Файл со списком кодов или макет (до 10 МБ)",
-  "dataMatrixFileHint": "Поддерживаемые форматы: .csv, .pdf, .rar, .zip",
+  "dataMatrixFileHint": "До 5 файлов (.csv, .pdf, .rar, .zip), до 10 МБ каждый, всего до 25 МБ",
   "dataMatrixChooseFiles": "Выбрать файлы",
   "dataMatrixNoFile": "Файл не выбран",
-  "dataMatrixFileError": "Выберите один или несколько файлов форматов .csv, .pdf, .rar, .zip размером до 10 МБ.",
+  "dataMatrixFileError": "Выберите до 5 файлов .csv, .pdf, .rar или .zip: до 10 МБ каждый, всего до 25 МБ.",
   "dataMatrixComment": "Комментарий",
   "dataMatrixConsent": "Я даю согласие на обработку персональных данных для расчёта стоимости",
   "stateEmptyTitle": "Пока здесь пусто",
@@ -115,5 +115,7 @@
   "stateErrorAction": "Попробовать снова",
   "stateLoading": "Загрузка",
   "copied": "Скопировано",
-  "copyHint": "Нажмите, чтобы скопировать"
+  "copyHint": "Нажмите, чтобы скопировать",
+  "contactCall": "Позвонить",
+  "contactWrite": "Написать"
 }

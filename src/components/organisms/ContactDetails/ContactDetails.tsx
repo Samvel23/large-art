@@ -6,6 +6,7 @@ import styles from "./ContactDetails.module.scss";
 
 export const ContactDetails = () => {
   const { t } = useTranslation();
+  const phoneDigits = t("contactPhone").replaceAll(" ", "");
 
   return (
     <div className={styles.details}>
@@ -15,11 +16,18 @@ export const ContactDetails = () => {
       </div>
       <div>
         <h2>{t("contactPhoneLabel")}</h2>
-        <CopyableValue value={t("contactPhone")} copyText={t("contactPhone").replaceAll(" ", "")} />
+        <CopyableValue
+          value={t("contactPhone")}
+          copyText={phoneDigits}
+          action={{ href: `tel:${phoneDigits}`, label: t("contactCall") }}
+        />
       </div>
       <div>
         <h2>{t("contactEmailLabel")}</h2>
-        <CopyableValue value={t("contactEmail")} />
+        <CopyableValue
+          value={t("contactEmail")}
+          action={{ href: `mailto:${t("contactEmail")}`, label: t("contactWrite") }}
+        />
       </div>
     </div>
   );

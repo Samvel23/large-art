@@ -101,10 +101,10 @@
   "dataMatrixMaterialCardboard": "Cardboard",
   "dataMatrixMaterialOther": "Other material",
   "dataMatrixFileLabel": "File with code list or layout (max 10 MB)",
-  "dataMatrixFileHint": "Supported formats: .csv, .pdf, .rar, .zip",
+  "dataMatrixFileHint": "Up to 5 files (.csv, .pdf, .rar, .zip), 10 MB each, 25 MB in total",
   "dataMatrixChooseFiles": "Choose files",
   "dataMatrixNoFile": "No file chosen",
-  "dataMatrixFileError": "Choose one or more supported files no larger than 10 MB each.",
+  "dataMatrixFileError": "Choose up to 5 .csv, .pdf, .rar or .zip files: 10 MB each, 25 MB in total.",
   "dataMatrixComment": "Comment",
   "dataMatrixConsent": "I consent to the processing of personal data for quote calculation",
   "stateEmptyTitle": "Nothing here yet",
@@ -115,5 +115,7 @@
   "stateErrorAction": "Try again",
   "stateLoading": "Loading",
   "copied": "Copied",
-  "copyHint": "Click to copy"
+  "copyHint": "Click to copy",
+  "contactCall": "Call",
+  "contactWrite": "Write"
 }

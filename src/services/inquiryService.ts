@@ -1,3 +1,9 @@
+import {
+  ATTACHMENT_EXTENSIONS,
+  MAX_ATTACHMENT_BYTES,
+  getFileExtension,
+  validateAttachments,
+} from "../lib/attachmentRules";
 import { mockInquiryRepository } from "../repositories/mockInquiryRepository";
 import type { IInquiry } from "../types/studio";
 
@@ -70,20 +76,19 @@ export const createInquiry = async (value: unknown): Promise<void> => {
     (inquiry.topic === "data-matrix-printing" && inquiry.consent !== true) ||
     (inquiry.attachmentNames?.some((name) =>
       name.length === 0 || name.length > 255 ||
-      !/\.(csv|pdf|rar|zip)$/i.test(name)
+      !(ATTACHMENT_EXTENSIONS as readonly string[]).includes(getFileExtension(name))
     ) ?? false) ||
     (inquiry.attachmentSizes?.some((size) =>
-      !Number.isInteger(size) || size <= 0 || size > 10 * 1024 * 1024
+      !Number.isInteger(size) || size <= 0 || size > MAX_ATTACHMENT_BYTES
     ) ?? false) ||
-    (inquiry.attachments?.some((attachment) =>
-      attachment.name.length === 0 ||
-      attachment.name.length > 255 ||
-      !/\.(csv|pdf|rar|zip)$/i.test(attachment.name) ||
-      !Number.isInteger(attachment.size) ||
-      attachment.size <= 0 ||
-      attachment.size > 10 * 1024 * 1024 ||
-      attachment.data.byteLength !== attachment.size
-    ) ?? false) ||
+    (inquiry.attachments !== undefined &&
+      (validateAttachments(inquiry.attachments) !== null ||
+        inquiry.attachments.some((attachment) =>
+          attachment.name.length > 255 ||
+          !Number.isInteger(attachment.size) ||
+          attachment.size <= 0 ||
+          attachment.data.byteLength !== attachment.size
+        ))) ||
     inquiry.message.length === 0 ||
     inquiry.message.length > 4000
   ) {

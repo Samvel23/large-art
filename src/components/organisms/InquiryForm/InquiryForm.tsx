@@ -5,6 +5,7 @@ import {
   useTranslation,
   type TTranslationKey,
 } from "../../../i18n/LocaleProvider";
+import { isRealAttachment, validateAttachments } from "../../../lib/attachmentRules";
 import {
   submitInquiry,
   submitInquiryWithAttachments,
@@ -39,13 +40,8 @@ export const InquiryForm = ({
   const handleFileChange = (event: FormEvent<HTMLInputElement>) => {
     const input = event.currentTarget;
     const files = Array.from(input.files ?? []);
-    const allowedExtensions = [".csv", ".pdf", ".rar", ".zip"];
-    const invalidFile = files.find((file) => {
-      const extension = file.name.slice(file.name.lastIndexOf(".")).toLowerCase();
-      return !allowedExtensions.includes(extension) || file.size > 10 * 1024 * 1024;
-    });
 
-    if (invalidFile) {
+    if (validateAttachments(files)) {
       setFileError(t("dataMatrixFileError"));
       setSelectedFileNames([]);
       input.value = "";
@@ -68,10 +64,13 @@ export const InquiryForm = ({
     const formData = new FormData(form);
     const attachmentFiles =
       variant === "data-matrix"
-        ? Array.from(formData.getAll("files") as File[]).filter(
-            (file) => file.name.length > 0,
-          )
+        ? formData
+            .getAll("files")
+            .filter((value): value is File => value instanceof File && isRealAttachment(value))
         : [];
+    // An empty file input still submits a nameless placeholder; send only real files.
+    formData.delete("files");
+    attachmentFiles.forEach((file) => formData.append("files", file));
     const isDataMatrix = variant === "data-matrix";
     const phoneOrEmail = String(formData.get("phoneOrEmail") ?? "");
     const email = phoneOrEmail.includes("@") ? phoneOrEmail : "";

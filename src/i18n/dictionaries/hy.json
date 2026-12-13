@@ -101,10 +101,10 @@
   "dataMatrixMaterialCardboard": "Կարտոն",
   "dataMatrixMaterialOther": "Այլ նյութ",
   "dataMatrixFileLabel": "Կոդերի ցանկ կամ մակետ (առավելագույնը 10 ՄԲ)",
-  "dataMatrixFileHint": "Թույլատրելի ձևաչափեր՝ .csv, .pdf, .rar, .zip",
+  "dataMatrixFileHint": "Մինչև 5 ֆայլ (.csv, .pdf, .rar, .zip)՝ յուրաքանչյուրը մինչև 10 ՄԲ, ընդհանուրը՝ մինչև 25 ՄԲ",
   "dataMatrixChooseFiles": "Ընտրել ֆայլեր",
   "dataMatrixNoFile": "Ֆայլ ընտրված չէ",
-  "dataMatrixFileError": "Ընտրեք .csv, .pdf, .rar կամ .zip ֆայլ՝ առավելագույնը 10 ՄԲ։",
+  "dataMatrixFileError": "Ընտրեք մինչև 5 .csv, .pdf, .rar կամ .zip ֆայլ՝ յուրաքանչյուրը մինչև 10 ՄԲ, ընդհանուրը՝ մինչև 25 ՄԲ։",
   "dataMatrixComment": "Մեկնաբանություն",
   "dataMatrixConsent": "Համաձայն եմ անձնական տվյալների մշակմանը գնանշման հաշվարկի համար։",
   "stateEmptyTitle": "Այստեղ դեռ ոչինչ չկա",
@@ -115,5 +115,7 @@
   "stateErrorAction": "Փորձել կրկին",
   "stateLoading": "Բեռնվում է",
   "copied": "Պատճենվեց",
-  "copyHint": "Սեղմեք՝ պատճենելու համար"
+  "copyHint": "Սեղմեք՝ պատճենելու համար",
+  "contactCall": "Զանգել",
+  "contactWrite": "Գրել"
 }
