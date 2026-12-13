@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { useTranslation, type TTranslationKey } from "../../../i18n/LocaleProvider";
 import type { IStudioPageData, TStudioPage } from "../../../types/studio";
@@ -19,6 +20,7 @@ interface IPageCopyKeys {
 interface IStudioPageContentProps {
   route: TContentPage;
   data: IStudioPageData;
+  catalog?: ReactNode;
 }
 
 const pageCopy: Record<TContentPage, IPageCopyKeys> = {
@@ -47,6 +49,7 @@ const pageCopy: Record<TContentPage, IPageCopyKeys> = {
 export const StudioPageContent = ({
   route,
   data,
+  catalog,
 }: IStudioPageContentProps) => {
   const { t } = useTranslation();
   const copy = pageCopy[route];
@@ -77,7 +80,9 @@ export const StudioPageContent = ({
             <h2>{isStorePage ? t("sectionShop") : t("sectionWhatWeDo")}</h2>
             <Link href="/contacts">{t("navContacts")} <span aria-hidden="true">↗</span></Link>
           </div>
-          {data.items.length === 0 ? (
+          {isStorePage && catalog ? (
+            catalog
+          ) : data.items.length === 0 ? (
             <StateMessage
               tone="empty"
               title={t("stateEmptyTitle")}

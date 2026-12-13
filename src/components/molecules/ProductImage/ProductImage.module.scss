@@ -1,0 +1,31 @@
+// Parent must be position: relative with a size (aspect-ratio or fixed height).
+.fallback {
+  position: absolute;
+  display: grid;
+  inset: 0;
+  place-items: center;
+  color: var(--color-border);
+
+  svg {
+    width: clamp(32px, 22%, 64px);
+    height: auto;
+  }
+}
+
+.image {
+  object-fit: cover;
+  opacity: 0;
+  transition:
+    opacity 300ms ease,
+    transform 450ms ease;
+}
+
+.loaded {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image {
+    transition: none;
+  }
+}

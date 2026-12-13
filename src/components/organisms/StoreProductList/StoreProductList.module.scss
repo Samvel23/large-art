@@ -1,0 +1,163 @@
+.summary {
+  display: flex;
+  min-width: 0;
+  min-height: 18px;
+  align-items: center;
+  gap: 18px;
+  margin: 24px 0 18px;
+
+  p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  a {
+    color: var(--color-link);
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.pagination {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 18px;
+  margin-top: 36px;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-border);
+
+  a {
+    color: var(--color-link);
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  a[rel="next"] {
+    justify-self: end;
+  }
+}
+
+.pageInfo {
+  color: var(--color-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.bar {
+  display: block;
+  background: linear-gradient(
+    90deg,
+    var(--color-raised) 0%,
+    var(--color-border) 50%,
+    var(--color-raised) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.countBar {
+  width: 70px;
+  height: 12px;
+}
+
+// Mirrors StoreProductCard so the grid does not jump when products arrive.
+.skeletonCard {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.skeletonImage {
+  aspect-ratio: 0.95;
+}
+
+.skeletonCopy {
+  display: grid;
+  min-height: 148px;
+  align-content: start;
+  gap: 10px;
+  padding: 19px;
+}
+
+.skeletonTitle {
+  width: 75%;
+  height: 17px;
+}
+
+.skeletonLine {
+  width: 55%;
+  height: 12px;
+}
+
+.skeletonAction {
+  width: 45%;
+  height: 11px;
+  margin-top: 26px;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (max-width: 950px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skeletonCard {
+    flex-direction: row;
+  }
+
+  .skeletonImage {
+    width: 116px;
+    min-height: 140px;
+    flex: none;
+    aspect-ratio: auto;
+  }
+
+  .skeletonCopy {
+    min-height: 0;
+    flex: 1;
+    padding: 14px 14px 14px 16px;
+  }
+
+  .skeletonAction {
+    margin-top: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    animation: none;
+  }
+}
