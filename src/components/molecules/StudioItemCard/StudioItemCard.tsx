@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useTranslation } from "../../../i18n/LocaleProvider";
+import { pointerTilt } from "../../../lib/motion";
 import type { IStudioItem } from "../../../types/studio";
+import { Icon } from "../../atoms/Icon/Icon";
 import styles from "./StudioItemCard.module.scss";
 
 interface IStudioItemCardProps {
@@ -17,7 +19,7 @@ export const StudioItemCard = ({
   const href = item.href ?? "/contacts#inquiry";
 
   return (
-    <article className={`${styles.card} ${product ? styles.product : ""}`}>
+    <article className={`${styles.card} ${product ? styles.product : ""}`} {...pointerTilt}>
       <Link className={styles.imageLink} href={href} aria-label={item.title[locale]}>
         <Image
           className={styles.image}
@@ -35,15 +37,9 @@ export const StudioItemCard = ({
           <h3>{item.title[locale]}</h3>
           <p>{item.description[locale]}</p>
         </div>
-        {product ? (
-          <Link className={styles.action} href="/contacts#inquiry">
-            {t("addToInquiry")} <span aria-hidden="true">↗</span>
-          </Link>
-        ) : (
-          <Link className={styles.action} href={href}>
-            {t("viewDetails")} <span aria-hidden="true">↗</span>
-          </Link>
-        )}
+        <Link className={styles.action} href={product ? "/contacts#inquiry" : href}>
+          {t(product ? "addToInquiry" : "viewDetails")} <Icon name="arrowRight" />
+        </Link>
       </div>
     </article>
   );

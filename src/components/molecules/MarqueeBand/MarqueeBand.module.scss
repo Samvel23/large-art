@@ -1,0 +1,86 @@
+.band {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  padding: 30px 0;
+  // Both tapes share one grid cell so they cross.
+  grid-template-areas: "tape";
+  place-items: center;
+}
+
+.tape {
+  grid-area: tape;
+  // Wider than the screen so the rotated ends never show, even on phones.
+  width: 130%;
+  overflow: hidden;
+  padding: 11px 0;
+}
+
+.front {
+  z-index: 1;
+  background: var(--color-yellow);
+  box-shadow: 0 12px 28px -18px rgb(0 0 0 / 50%);
+  color: var(--color-accent-text);
+  // Page scroll pushes the tape left on top of its own loop.
+  transform: rotate(-1.5deg) translate3d(calc((var(--progress, 0.5) - 0.5) * -140px), 0, 0);
+}
+
+.back {
+  background: var(--color-orange);
+  color: var(--color-accent-text);
+  opacity: 0.9;
+  transform: rotate(1.2deg) translate3d(calc((var(--progress, 0.5) - 0.5) * 140px), 0, 0);
+
+  .track {
+    animation-direction: reverse;
+    animation-duration: 70s;
+  }
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: loop 55s linear infinite;
+}
+
+.group {
+  display: flex;
+  flex: none;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  padding-right: 22px;
+  font-size: clamp(18px, 2.6vw, 30px);
+  font-weight: 900;
+  letter-spacing: -1px;
+  line-height: 1;
+  white-space: nowrap;
+
+  svg {
+    font-size: 0.5em;
+  }
+}
+
+@keyframes loop {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (max-width: 600px) {
+  .band {
+    padding: 22px 0;
+  }
+
+  .tape {
+    padding: 8px 0;
+  }
+
+  .item {
+    gap: 18px;
+    padding-right: 18px;
+  }
+}

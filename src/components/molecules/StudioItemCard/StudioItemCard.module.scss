@@ -1,7 +1,38 @@
 .card {
+  position: relative;
   min-width: 0;
   border: 1px solid var(--color-border);
   background: var(--color-surface);
+  // --tilt-x / --tilt-y come from pointerTilt (mouse only) and default to flat.
+  transform: perspective(1000px) rotateX(calc(var(--tilt-y, 0) * -3deg))
+    rotateY(calc(var(--tilt-x, 0) * 4deg));
+  transition:
+    transform 450ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease;
+
+  // Glare that follows the cursor across the card.
+  &::before {
+    position: absolute;
+    z-index: 2;
+    background: radial-gradient(
+      circle at calc(50% + var(--tilt-x, 0) * 50%) calc(50% + var(--tilt-y, 0) * 50%),
+      rgb(255 255 255 / 12%),
+      transparent 55%
+    );
+    content: "";
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 300ms ease;
+  }
+
+  &:hover {
+    border-color: var(--color-link);
+
+    &::before {
+      opacity: 1;
+    }
+  }
 }
 
 .imageLink {
@@ -12,37 +43,26 @@
   background: var(--color-raised);
   color: var(--color-ink);
 
-  &::after {
-    position: absolute;
-    background: linear-gradient(180deg, rgb(0 0 0 / 28%), transparent 36%);
-    content: "";
-    inset: 0;
-    pointer-events: none;
-  }
-
   &:hover .image {
-    transform: scale(1.04);
+    transform: scale(1.05);
   }
 }
 
 .image {
   object-fit: cover;
-  transition: transform 450ms ease;
+  transition: transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .price {
   position: absolute;
   z-index: 1;
   top: 14px;
+  right: 14px;
   padding: 8px 10px;
   background: var(--color-paper);
   color: var(--color-ink);
   font-size: 11px;
   font-weight: 800;
-}
-
-.price {
-  right: 14px;
 }
 
 .copy {
@@ -82,14 +102,24 @@
   font-weight: 800;
   text-decoration: none;
 
-  span {
-    font-size: 15px;
+  svg {
+    margin-left: 4px;
+    font-size: 12px;
   }
 }
 
 .product {
   .imageLink {
     aspect-ratio: 0.95;
+
+    // Darkens the top of product photos so the price label stays readable.
+    &::after {
+      position: absolute;
+      background: linear-gradient(180deg, rgb(0 0 0 / 28%), transparent 36%);
+      content: "";
+      inset: 0;
+      pointer-events: none;
+    }
   }
 }
 
