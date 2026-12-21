@@ -1,5 +1,7 @@
+@use "../../../styles/variables" as vars;
+
 .page {
-  padding: 80px max(24px, calc((100vw - 1440px) / 2));
+  padding: 80px vars.$page-gutter;
 }
 
 .state {

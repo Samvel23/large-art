@@ -5,6 +5,7 @@ import { getStoreCategoryLabelKey } from "../../../i18n/storeCategories";
 import { formatPrice } from "../../../lib/formatPrice";
 import type { ICatalogItem } from "../../../types/catalog";
 import { ProductImage } from "../ProductImage/ProductImage";
+import { Icon } from "../../atoms/Icon/Icon";
 import styles from "./StoreProductDialog.module.scss";
 
 interface IStoreProductDialogProps {
@@ -73,7 +74,7 @@ export const StoreProductDialog = ({ item, onClose }: IStoreProductDialogProps) 
             aria-label={t("storeClose")}
             title={t("storeClose")}
           >
-            <span aria-hidden="true">×</span>
+            <Icon name="close" />
           </button>
           <div className={styles.media}>
             <ProductImage
@@ -111,7 +112,7 @@ export const StoreProductDialog = ({ item, onClose }: IStoreProductDialogProps) 
                 ))}
             </dl>
             <Link className={styles.ask} href="/contacts#inquiry">
-              {t("storeAskAboutItem")} <span aria-hidden="true">↗</span>
+              {t("storeAskAboutItem")} <Icon name="arrowRight" />
             </Link>
           </div>
         </div>

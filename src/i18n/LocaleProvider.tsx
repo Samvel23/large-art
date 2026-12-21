@@ -12,7 +12,6 @@ import {
 import english from "./dictionaries/en.json";
 import armenian from "./dictionaries/hy.json";
 import russian from "./dictionaries/ru.json";
-import styles from "./LocaleProvider.module.scss";
 import type { TLocale } from "../types/studio";
 
 export type TTranslationKey = keyof typeof english;
@@ -59,13 +58,7 @@ export const LocaleProvider = ({ children }: ILocaleProviderProps) => {
     [locale],
   );
 
-  return (
-    <div className={styles.provider}>
-      <LocaleContext.Provider value={contextValue}>
-        {children}
-      </LocaleContext.Provider>
-    </div>
-  );
+  return <LocaleContext.Provider value={contextValue}>{children}</LocaleContext.Provider>;
 };
 
 export const useTranslation = (): ILocaleContextValue => {

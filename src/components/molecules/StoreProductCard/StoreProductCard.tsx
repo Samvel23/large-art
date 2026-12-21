@@ -3,6 +3,7 @@ import { useTranslation } from "../../../i18n/LocaleProvider";
 import { formatPrice } from "../../../lib/formatPrice";
 import type { ICatalogItem } from "../../../types/catalog";
 import { ProductImage } from "../ProductImage/ProductImage";
+import { Icon } from "../../atoms/Icon/Icon";
 import styles from "./StoreProductCard.module.scss";
 
 interface IStoreProductCardProps {
@@ -61,7 +62,7 @@ export const StoreProductCard = ({ item, onOpen }: IStoreProductCardProps) => {
           {item.inStock ? null : <p className={styles.stock}>{t("storeOutOfStock")}</p>}
         </div>
         <Link className={styles.action} href="/contacts#inquiry">
-          {t("storeAskAboutItem")} <span aria-hidden="true">↗</span>
+          {t("storeAskAboutItem")} <Icon name="arrowRight" />
         </Link>
       </div>
     </article>

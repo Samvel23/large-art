@@ -1,32 +1,22 @@
+@use "../../../styles/mixins";
+@use "../../../styles/variables" as vars;
+
 .skeleton {
   min-height: 70vh;
 }
 
 .srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+  @include mixins.visually-hidden;
 }
 
 .bar {
-  display: block;
-  background: linear-gradient(
-    90deg,
-    var(--color-raised) 0%,
-    var(--color-border) 50%,
-    var(--color-raised) 100%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 1.4s ease-in-out infinite;
+  @include mixins.skeleton-bar;
 }
 
 .hero {
   display: grid;
   gap: 16px;
-  padding: 70px max(24px, calc((100vw - 1440px) / 2));
+  padding: 70px vars.$page-gutter;
   background: var(--color-surface);
 }
 
@@ -49,7 +39,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
-  padding: 55px max(24px, calc((100vw - 1440px) / 2)) 85px;
+  padding: 55px vars.$page-gutter 85px;
 }
 
 .card {
@@ -74,12 +64,6 @@
   }
 }
 
-@keyframes shimmer {
-  to {
-    background-position: -200% 0;
-  }
-}
-
 @media (max-width: 950px) {
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -94,11 +78,5 @@
   .grid {
     grid-template-columns: 1fr;
     padding: 40px 16px 56px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bar {
-    animation: none;
   }
 }

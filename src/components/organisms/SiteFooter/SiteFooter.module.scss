@@ -1,5 +1,7 @@
+@use "../../../styles/variables" as vars;
+
 .footer {
-  padding: 32px max(24px, calc((100vw - 1440px) / 2)) 20px;
+  padding: 32px vars.$page-gutter 20px;
   border-top: 1px solid var(--color-border);
   background: var(--color-surface);
 }

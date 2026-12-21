@@ -8,6 +8,7 @@ import { StateMessage } from "../../molecules/StateMessage/StateMessage";
 import { StudioItemCard } from "../../molecules/StudioItemCard/StudioItemCard";
 import { ContactDetails } from "../ContactDetails/ContactDetails";
 import { InquiryForm } from "../InquiryForm/InquiryForm";
+import { Icon } from "../../atoms/Icon/Icon";
 import styles from "./StudioPageContent.module.scss";
 
 type TContentPage = Exclude<TStudioPage, "home">;
@@ -56,6 +57,28 @@ export const StudioPageContent = ({
   const isContactPage = route === "contacts";
   const isStorePage = route === "store";
 
+  let listing: ReactNode;
+  if (isStorePage && catalog) {
+    listing = catalog;
+  } else if (data.items.length === 0) {
+    listing = (
+      <StateMessage
+        tone="empty"
+        title={t("stateEmptyTitle")}
+        body={t("stateEmptyBody")}
+        action={<Link href="/contacts#inquiry">{t("stateEmptyAction")}</Link>}
+      />
+    );
+  } else {
+    listing = (
+      <div className={`${styles.grid} ${isStorePage ? styles.products : ""}`}>
+        {data.items.map((item) => (
+          <StudioItemCard key={item.id} item={item} product={isStorePage} />
+        ))}
+      </div>
+    );
+  }
+
   return (
     <>
       <section className={styles.hero}>
@@ -64,7 +87,7 @@ export const StudioPageContent = ({
           <p className={styles.subtitle}>{t(copy.subtitle)}</p>
           {isContactPage ? (
             <a className={styles.heroAction} href="#inquiry">
-              {t("formSubmit")} <span aria-hidden="true">↓</span>
+              {t("formSubmit")} <Icon name="arrowDown" />
             </a>
           ) : null}
         </div>
@@ -78,28 +101,11 @@ export const StudioPageContent = ({
         <section className={styles.listing}>
           <div className={styles.sectionHeading}>
             <h2>{isStorePage ? t("sectionShop") : t("sectionWhatWeDo")}</h2>
-            <Link href="/contacts">{t("navContacts")} <span aria-hidden="true">↗</span></Link>
+            <Link href="/contacts">
+              {t("navContacts")} <Icon name="arrowRight" />
+            </Link>
           </div>
-          {isStorePage && catalog ? (
-            catalog
-          ) : data.items.length === 0 ? (
-            <StateMessage
-              tone="empty"
-              title={t("stateEmptyTitle")}
-              body={t("stateEmptyBody")}
-              action={<Link href="/contacts#inquiry">{t("stateEmptyAction")}</Link>}
-            />
-          ) : (
-            <div className={`${styles.grid} ${isStorePage ? styles.products : ""}`}>
-              {data.items.map((item) => (
-                <StudioItemCard
-                  key={item.id}
-                  item={item}
-                  product={isStorePage}
-                />
-              ))}
-            </div>
-          )}
+          {listing}
         </section>
       )}
     </>

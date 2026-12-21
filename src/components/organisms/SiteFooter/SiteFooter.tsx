@@ -1,6 +1,7 @@
-import { useTranslation } from "../../../i18n/LocaleProvider";
 import Link from "next/link";
+import { useTranslation } from "../../../i18n/LocaleProvider";
 import { Wordmark } from "../../atoms/Wordmark/Wordmark";
+import { Icon } from "../../atoms/Icon/Icon";
 import styles from "./SiteFooter.module.scss";
 
 export const SiteFooter = () => {
@@ -21,7 +22,9 @@ export const SiteFooter = () => {
       </div>
       <div className={styles.bottom}>
         <span>{t("footerRights")}</span>
-        <a href="#top">{t("brandName")} ↑</a>
+        <a href="#top">
+          {t("brandName")} <Icon name="arrowUp" />
+        </a>
       </div>
     </footer>
   );

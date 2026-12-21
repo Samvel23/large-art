@@ -1,15 +1,10 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import {
-  useTranslation,
-  type TTranslationKey,
-} from "../../../i18n/LocaleProvider";
+import { useTranslation, type TTranslationKey } from "../../../i18n/LocaleProvider";
 import { isRealAttachment, validateAttachments } from "../../../lib/attachmentRules";
-import {
-  submitInquiry,
-  submitInquiryWithAttachments,
-} from "../../../services/inquiryClientService";
+import { submitInquiry, submitInquiryWithAttachments } from "../../../services/inquiryClientService";
+import { Icon } from "../../atoms/Icon/Icon";
 import styles from "./InquiryForm.module.scss";
 
 type TSubmissionState = "idle" | "sending" | "success" | "error";
@@ -23,6 +18,17 @@ interface IInquiryFormProps {
   variant?: "default" | "data-matrix";
 }
 
+// Data Matrix quote fields, in the order they are listed in the inquiry message.
+const dataMatrixSummaryFields: [TTranslationKey, string][] = [
+  ["dataMatrixCompany", "company"],
+  ["dataMatrixCodeType", "codeType"],
+  ["dataMatrixValueRange", "valueRange"],
+  ["dataMatrixQuantity", "quantity"],
+  ["dataMatrixCodeSize", "codeSize"],
+  ["dataMatrixMaterial", "material"],
+  ["dataMatrixComment", "comment"],
+];
+
 export const InquiryForm = ({
   topic,
   titleKey = "contactFormTitle",
@@ -32,6 +38,7 @@ export const InquiryForm = ({
   variant = "default",
 }: IInquiryFormProps) => {
   const { t } = useTranslation();
+  const isDataMatrix = variant === "data-matrix";
   const [submissionState, setSubmissionState] = useState<TSubmissionState>("idle");
   const [fileError, setFileError] = useState("");
   const [consentAccepted, setConsentAccepted] = useState(false);
@@ -54,7 +61,7 @@ export const InquiryForm = ({
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (variant === "data-matrix" && !consentAccepted) {
+    if (isDataMatrix && !consentAccepted) {
       setSubmissionState("error");
       return;
     }
@@ -62,50 +69,44 @@ export const InquiryForm = ({
 
     const form = event.currentTarget;
     const formData = new FormData(form);
-    const attachmentFiles =
-      variant === "data-matrix"
-        ? formData
-            .getAll("files")
-            .filter((value): value is File => value instanceof File && isRealAttachment(value))
-        : [];
-    // An empty file input still submits a nameless placeholder; send only real files.
-    formData.delete("files");
-    attachmentFiles.forEach((file) => formData.append("files", file));
-    const isDataMatrix = variant === "data-matrix";
-    const phoneOrEmail = String(formData.get("phoneOrEmail") ?? "");
-    const email = phoneOrEmail.includes("@") ? phoneOrEmail : "";
-    const phone = phoneOrEmail.includes("@") ? "" : phoneOrEmail;
-    const message = isDataMatrix
-      ? [
-          `${t("dataMatrixCompany")}: ${String(formData.get("company") ?? "")}`,
-          `${t("dataMatrixCodeType")}: ${String(formData.get("codeType") ?? "")}`,
-          `${t("dataMatrixValueRange")}: ${String(formData.get("valueRange") ?? "")}`,
-          `${t("dataMatrixQuantity")}: ${String(formData.get("quantity") ?? "")}`,
-          `${t("dataMatrixCodeSize")}: ${String(formData.get("codeSize") ?? "")}`,
-          `${t("dataMatrixMaterial")}: ${String(formData.get("material") ?? "")}`,
-          `${t("dataMatrixComment")}: ${String(formData.get("comment") ?? "")}`,
-          attachmentFiles.length
-            ? `${t("dataMatrixFileLabel")}: ${attachmentFiles.map((file) => `${file.name} (${file.size} bytes)`).join(", ")}`
-            : "",
-        ].filter(Boolean).join("\n")
-      : String(formData.get("message") ?? "");
+    const field = (name: string): string => String(formData.get(name) ?? "");
+
     try {
       if (isDataMatrix) {
-        formData.set("name", String(formData.get("name") ?? ""));
-        formData.set("email", email);
-        formData.set("phone", phone);
-        formData.set("company", String(formData.get("company") ?? ""));
+        // An empty file input still submits a nameless placeholder; send only real files.
+        const attachmentFiles = formData
+          .getAll("files")
+          .filter((value): value is File => value instanceof File && isRealAttachment(value));
+        formData.delete("files");
+        attachmentFiles.forEach((file) => formData.append("files", file));
+
+        const phoneOrEmail = field("phoneOrEmail");
+        const isEmail = phoneOrEmail.includes("@");
+        const attachmentSummary = attachmentFiles
+          .map((file) => `${file.name} (${file.size} bytes)`)
+          .join(", ");
+        const message = [
+          ...dataMatrixSummaryFields.map(([labelKey, name]) => `${t(labelKey)}: ${field(name)}`),
+          attachmentFiles.length ? `${t("dataMatrixFileLabel")}: ${attachmentSummary}` : "",
+        ]
+          .filter(Boolean)
+          .join("\n");
+
+        formData.set("name", field("name"));
+        formData.set("email", isEmail ? phoneOrEmail : "");
+        formData.set("phone", isEmail ? "" : phoneOrEmail);
+        formData.set("company", field("company"));
         formData.set("message", message);
         formData.set("topic", "data-matrix-printing");
         formData.set("consent", consentAccepted ? "true" : "false");
         await submitInquiryWithAttachments(formData);
       } else {
         await submitInquiry({
-          name: String(formData.get("name") ?? ""),
-          email: String(formData.get("email") ?? ""),
-          phone: String(formData.get("phone") ?? ""),
-          message: String(formData.get("message") ?? ""),
-          topic: String(formData.get("topic") ?? ""),
+          name: field("name"),
+          email: field("email"),
+          phone: field("phone"),
+          message: field("message"),
+          topic: field("topic"),
         });
       }
 
@@ -121,11 +122,11 @@ export const InquiryForm = ({
 
   return (
     <form
-      className={`${styles.form} ${variant === "data-matrix" ? styles.dataMatrixForm : ""}`}
+      className={`${styles.form} ${isDataMatrix ? styles.dataMatrixForm : ""}`}
       id="inquiry"
       onSubmit={handleSubmit}
     >
-      {variant === "data-matrix" ? (
+      {isDataMatrix ? (
         <>
           {topic ? <input type="hidden" name="topic" value={topic} /> : null}
           <div className={styles.fieldPair}>
@@ -198,16 +199,11 @@ export const InquiryForm = ({
                 multiple
                 onChange={handleFileChange}
               />
-              <label
-                className={styles.fileButton}
-                htmlFor="data-matrix-files"
-              >
+              <label className={styles.fileButton} htmlFor="data-matrix-files">
                 {t("dataMatrixChooseFiles")}
               </label>
               <span className={styles.fileStatus}>
-                {selectedFileNames.length
-                  ? selectedFileNames.join(", ")
-                  : t("dataMatrixNoFile")}
+                {selectedFileNames.length ? selectedFileNames.join(", ") : t("dataMatrixNoFile")}
               </span>
             </div>
             <small id="data-matrix-files-hint">{t("dataMatrixFileHint")}</small>
@@ -252,7 +248,7 @@ export const InquiryForm = ({
       )}
       <button type="submit" disabled={submissionState === "sending" || Boolean(fileError)}>
         {submissionState === "sending" ? t("formSending") : t(submitKey)}
-        {variant !== "data-matrix" ? <span aria-hidden="true">↗</span> : null}
+        {isDataMatrix ? null : <Icon name="arrowRight" />}
       </button>
       {submissionState === "success" ? (
         <p className={styles.success} role="status">{t(successKey)}</p>

@@ -8,6 +8,7 @@
   --color-raised: #{$color-raised};
   --color-muted: #{$color-muted};
   --color-border: #{$color-border};
+  --color-field-border: #{$color-field-border};
   --color-yellow: #{$color-yellow};
   --color-orange: #{$color-orange};
   --color-blue: #{$color-blue};
@@ -29,6 +30,7 @@
   --color-raised: #{$light-color-raised};
   --color-muted: #{$light-color-muted};
   --color-border: #{$light-color-border};
+  --color-field-border: #{$light-color-field-border};
   --color-yellow: #{$light-color-yellow};
   --color-orange: #{$light-color-orange};
   --color-blue: #{$light-color-blue};
@@ -152,6 +154,9 @@ a:focus-visible,
   *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
 

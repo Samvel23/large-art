@@ -4,11 +4,19 @@ $color-surface: #1e1f22;
 $color-raised: #232428;
 $color-muted: #b5bac1;
 $color-border: #3f4147;
+$color-field-border: #757a84;
 $color-yellow: #fbbc04;
 $color-orange: #f57c00;
 $color-blue: #79bdf2;
 $font-sans: "Noto Sans", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 $content-max-width: 1440px;
+
+// Horizontal page padding: content stays $content-max-width wide, at least 24px from the edge.
+$page-gutter: max(24px, calc((100vw - #{$content-max-width}) / 2));
+
+// Product text (and store fields that echo it) is Armenian in every locale: Noto Sans has no
+// Armenian glyphs, so fall through to Noto Sans Armenian.
+$product-font: var(--font-sans), var(--font-armenian), var(--font-sans-fallback), sans-serif;
 
 $light-color-ink: #1e1f22;
 $light-color-paper: #f5f6f7;
@@ -16,6 +24,7 @@ $light-color-surface: #ffffff;
 $light-color-raised: #f0f1f3;
 $light-color-muted: #4e5058;
 $light-color-border: #e3e5e8;
+$light-color-field-border: #80848c;
 $light-color-yellow: #fbbc04;
 $light-color-orange: #f57c00;
 $light-color-blue: #b7dcf6;

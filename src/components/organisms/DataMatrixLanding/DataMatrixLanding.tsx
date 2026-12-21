@@ -7,11 +7,14 @@ import type { IDataMatrixLandingData } from "../../../types/dataMatrix";
 import { InquiryForm } from "../InquiryForm/InquiryForm";
 import { SiteFooter } from "../SiteFooter/SiteFooter";
 import { SiteHeader } from "../SiteHeader/SiteHeader";
+import { Icon } from "../../atoms/Icon/Icon";
 import styles from "./DataMatrixLanding.module.scss";
 
 interface IDataMatrixLandingProps {
   data: IDataMatrixLandingData;
 }
+
+const formatCardNumber = (index: number): string => String(index + 1).padStart(2, "0");
 
 export const DataMatrixLanding = ({ data }: IDataMatrixLandingProps) => {
   const { locale, t } = useTranslation();
@@ -27,16 +30,14 @@ export const DataMatrixLanding = ({ data }: IDataMatrixLandingProps) => {
             <div className={styles.heroActions}>
               <Link className={styles.primaryAction} href="#quote">
                 {t("dataMatrixPrimaryCta")}
-                <span aria-hidden="true">↗</span>
+                <Icon name="arrowRight" />
               </Link>
               <Link className={styles.textAction} href="#process">
                 {t("dataMatrixSecondaryCta")}
-                <span aria-hidden="true">↓</span>
+                <Icon name="arrowDown" />
               </Link>
             </div>
-            <p className={styles.trustLine}>
-              {t("dataMatrixTrustLine")}
-            </p>
+            <p className={styles.trustLine}>{t("dataMatrixTrustLine")}</p>
           </div>
           <div className={styles.visualWrap}>
             <figure className={styles.codeCard}>
@@ -69,7 +70,7 @@ export const DataMatrixLanding = ({ data }: IDataMatrixLandingProps) => {
           <div className={styles.applicationGrid}>
             {data.applications.map((application, index) => (
               <article className={styles.applicationCard} key={application.id}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
+                <span>{formatCardNumber(index)}</span>
                 <h3>{application.title[locale]}</h3>
                 <p>{application.description[locale]}</p>
               </article>
@@ -85,9 +86,7 @@ export const DataMatrixLanding = ({ data }: IDataMatrixLandingProps) => {
           <div className={styles.qualityGrid}>
             {data.proofPoints.map((point, index) => (
               <article className={styles.qualityCard} key={point.id}>
-                <span>
-                  {String(index + 1).padStart(2, "0")}
-                </span>
+                <span>{formatCardNumber(index)}</span>
                 <h3>{point.title[locale]}</h3>
                 <p>{point.description[locale]}</p>
               </article>
@@ -102,9 +101,7 @@ export const DataMatrixLanding = ({ data }: IDataMatrixLandingProps) => {
           <div className={styles.processGrid}>
             {data.process.map((step, index) => (
               <article className={styles.processStep} key={step.id}>
-                <span className={styles.processNumber}>
-                  {String(index + 1).padStart(2, "0")}
-                </span>
+                <span>{formatCardNumber(index)}</span>
                 <h3>{step.title[locale]}</h3>
                 <p>{step.description[locale]}</p>
               </article>

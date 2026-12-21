@@ -1,3 +1,6 @@
+@use "../../../styles/mixins";
+@use "../../../styles/variables" as vars;
+
 .hero {
   position: relative;
   display: flex;
@@ -13,7 +16,7 @@
   z-index: 1;
   min-width: 0;
   width: min(900px, 100%);
-  padding: 70px max(24px, calc((100vw - 1440px) / 2));
+  padding: 70px vars.$page-gutter;
 
   h1 {
     overflow-wrap: break-word;
@@ -50,7 +53,7 @@
 
 .listing {
   min-width: 0;
-  padding: 55px max(24px, calc((100vw - 1440px) / 2)) 85px;
+  padding: 55px vars.$page-gutter 85px;
 }
 
 .sectionHeading {
@@ -59,14 +62,10 @@
   align-items: center;
   justify-content: space-between;
   gap: 15px;
-  margin-bottom: 22px;
-  border-bottom: 1px solid var(--color-border);
+  @include mixins.section-heading;
 
   h2 {
-    margin: 0 0 15px;
-    font-size: 22px;
-    font-weight: 800;
-    letter-spacing: -0.3px;
+    @include mixins.section-title;
   }
 
   a {

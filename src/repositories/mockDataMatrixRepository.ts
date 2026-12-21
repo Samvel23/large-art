@@ -171,5 +171,5 @@ const landingData: IDataMatrixLandingData = {
 };
 
 export const mockDataMatrixRepository: IDataMatrixRepository = {
-  getLandingData: async () => Promise.resolve(landingData),
+  getLandingData: async () => landingData,
 };

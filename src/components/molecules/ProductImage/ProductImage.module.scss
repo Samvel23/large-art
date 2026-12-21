@@ -23,9 +23,3 @@
 .loaded {
   opacity: 1;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .image {
-    transition: none;
-  }
-}

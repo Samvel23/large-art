@@ -2,6 +2,7 @@
 
 import { useTheme } from "../../../theme/ThemeProvider";
 import { useTranslation } from "../../../i18n/LocaleProvider";
+import { Icon } from "../../atoms/Icon/Icon";
 import styles from "./ThemeToggle.module.scss";
 
 export const ThemeToggle = () => {
@@ -19,7 +20,7 @@ export const ThemeToggle = () => {
       onClick={toggleTheme}
     >
       <span className={styles.icon} aria-hidden="true">
-        {isLight ? "☀" : "☾"}
+        <Icon name={isLight ? "sun" : "moon"} />
       </span>
       <span className={styles.track} aria-hidden="true">
         <span className={styles.thumb} />

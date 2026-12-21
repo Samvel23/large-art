@@ -13,19 +13,16 @@ interface IStateMessageProps {
 }
 
 /**
- * Shared empty / error / loading block. See docs/DESIGN_SYSTEM.md → "UI states".
+ * Shared empty / error / loading block. See docs/DESIGN_SYSTEM.md, section "UI states".
  * Errors use role="alert"; empty uses role="status".
  */
 export const StateMessage = ({ tone, title, body, action, page = false }: IStateMessageProps) => {
   const content = (
-  <div
-    className={`${styles.state} ${styles[tone]}`}
-    role={tone === "error" ? "alert" : "status"}
-  >
-    <h2>{title}</h2>
-    {body ? <p>{body}</p> : null}
-    {action ? <div className={styles.action}>{action}</div> : null}
-  </div>
+    <div className={`${styles.state} ${styles[tone]}`} role={tone === "error" ? "alert" : "status"}>
+      <h2>{title}</h2>
+      {body ? <p>{body}</p> : null}
+      {action ? <div className={styles.action}>{action}</div> : null}
+    </div>
   );
 
   return page ? <main className={styles.page}>{content}</main> : content;

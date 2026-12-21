@@ -7,7 +7,6 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
-import styles from "./ThemeProvider.module.scss";
 
 export type TTheme = "dark" | "light";
 
@@ -60,13 +59,7 @@ export const ThemeProvider = ({ children }: IThemeProviderProps) => {
     [theme],
   );
 
-  return (
-    <div className={styles.provider}>
-      <ThemeContext.Provider value={contextValue}>
-        {children}
-      </ThemeContext.Provider>
-    </div>
-  );
+  return <ThemeContext.Provider value={contextValue}>{children}</ThemeContext.Provider>;
 };
 
 export const useTheme = (): IThemeContextValue => {

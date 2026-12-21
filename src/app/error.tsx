@@ -20,17 +20,19 @@ const ErrorPage = ({ error, reset }: IErrorProps) => {
 
   return (
     <StateMessage
-        page
-        tone="error"
-        title={t("stateErrorTitle")}
-        body={t("stateErrorBody")}
-        action={
-          <>
-            <button type="button" onClick={reset}>{t("stateErrorAction")}</button>{" "}
-            <Link href="/contacts">{t("navContacts")}</Link>
-          </>
-        }
-      />
+      page
+      tone="error"
+      title={t("stateErrorTitle")}
+      body={t("stateErrorBody")}
+      action={
+        <>
+          <button type="button" onClick={reset}>
+            {t("stateErrorAction")}
+          </button>{" "}
+          <Link href="/contacts">{t("navContacts")}</Link>
+        </>
+      }
+    />
   );
 };
 

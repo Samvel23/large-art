@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { useTranslation } from "../../../i18n/LocaleProvider";
+import { Icon } from "../../atoms/Icon/Icon";
 import styles from "./CopyableValue.module.scss";
 
 interface ICopyableValueProps {
@@ -82,7 +83,7 @@ export const CopyableValue = ({ value, copyText, action }: ICopyableValueProps) 
       </span>
       {action ? (
         <a className={styles.action} href={action.href}>
-          {action.label} <span aria-hidden="true">↗</span>
+          {action.label} <Icon name="arrowRight" />
         </a>
       ) : null}
     </span>

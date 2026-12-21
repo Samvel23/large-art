@@ -12,7 +12,8 @@
     "mysql2": "^3.26.6",
     "next": "16.4.6",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "react-icons": "^5.7.0"
   },
   "devDependencies": {
     "@types/node": "^20",
@@ -21,6 +22,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "sass": "^1.108.1",
+    "svg-path-bbox": "^2.1.0",
     "typescript": "^5"
   }
 }

@@ -1,4 +1,4 @@
-$product-font: var(--font-sans), var(--font-armenian), var(--font-sans-fallback), sans-serif;
+@use "../../../styles/variables" as vars;
 
 .dialog {
   width: min(920px, calc(100vw - 32px));
@@ -70,7 +70,7 @@ $product-font: var(--font-sans), var(--font-armenian), var(--font-sans-fallback)
     margin: 0;
     padding-right: 44px;
     overflow-wrap: break-word;
-    font-family: $product-font;
+    font-family: vars.$product-font;
     font-size: clamp(22px, 2.6vw, 28px);
     font-weight: 800;
     letter-spacing: -0.3px;
@@ -141,7 +141,7 @@ $product-font: var(--font-sans), var(--font-armenian), var(--font-sans-fallback)
   dd {
     margin: 0;
     overflow-wrap: break-word;
-    font-family: $product-font;
+    font-family: vars.$product-font;
     font-size: 13px;
     line-height: 1.5;
   }
@@ -165,8 +165,9 @@ $product-font: var(--font-sans), var(--font-armenian), var(--font-sans-fallback)
     filter: brightness(1.06);
   }
 
-  span {
-    font-size: 15px;
+  svg {
+    margin-left: 4px;
+    font-size: 12px;
   }
 }
 
@@ -199,11 +200,5 @@ $product-font: var(--font-sans), var(--font-armenian), var(--font-sans-fallback)
   .ask {
     width: 100%;
     justify-content: center;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .dialog[open] {
-    animation: none;
   }
 }

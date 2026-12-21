@@ -1,0 +1,28 @@
+.icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex: none;
+  vertical-align: -0.125em;
+  fill: currentColor;
+  transition: transform 220ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+// Arrows lean the way their link goes, so hover and focus preview the action.
+:is(a, button):is(:hover, :focus-visible) > .icon {
+  &[data-icon="arrowRight"] {
+    transform: translateX(4px);
+  }
+
+  &[data-icon="arrowLeft"] {
+    transform: translateX(-4px);
+  }
+
+  &[data-icon="arrowDown"] {
+    transform: translateY(3px);
+  }
+
+  &[data-icon="arrowUp"] {
+    transform: translateY(-3px);
+  }
+}
