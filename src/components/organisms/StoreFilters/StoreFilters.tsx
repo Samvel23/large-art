@@ -139,9 +139,7 @@ export const StoreFilters = ({ categories, facets, query }: IStoreFiltersProps) 
           })}
         </nav>
         <form action="/store" className={styles.search} role="search" onSubmit={handleSubmit}>
-          {categoryId !== undefined ? (
-            <input type="hidden" name="category" value={categoryId} />
-          ) : null}
+          {categoryId !== undefined ? <input type="hidden" name="category" value={categoryId} /> : null}
           {query.grade !== undefined ? <input type="hidden" name="grade" value={query.grade} /> : null}
           {query.publisher ? <input type="hidden" name="publisher" value={query.publisher} /> : null}
           {query.inStockOnly ? <input type="hidden" name="inStock" value="1" /> : null}

@@ -40,7 +40,11 @@ export const StoreProductList = ({ page, query }: IStoreProductListProps) => {
       <div className={styles.summary}>
         <p role="status">{t("storeResultCount").replace("{count}", String(page.total))}</p>
         {query.search ? (
-          <Link href={buildStoreHref({ ...query, search: undefined, page: undefined })} prefetch={false} scroll={false}>
+          <Link
+            href={buildStoreHref({ ...query, search: undefined, page: undefined })}
+            prefetch={false}
+            scroll={false}
+          >
             {t("storeSearchClear")}
           </Link>
         ) : null}

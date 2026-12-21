@@ -73,6 +73,11 @@
 
   // The quote text slides in beside the bar.
   p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 15px;
+    font-style: italic;
+    line-height: 1.7;
     transition:
       opacity 800ms ease 250ms,
       translate 900ms cubic-bezier(0.16, 1, 0.3, 1) 250ms;
@@ -81,14 +86,6 @@
   &[data-reveal="pending"] p {
     opacity: 0;
     translate: -12px 0;
-  }
-
-  p {
-    margin: 0;
-    color: var(--color-muted);
-    font-size: 15px;
-    font-style: italic;
-    line-height: 1.7;
   }
 }
 

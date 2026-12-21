@@ -21,11 +21,10 @@ interface IStudioLandingProps {
 
 export const StudioLanding = ({ pillars, partners }: IStudioLandingProps) => {
   const { t } = useTranslation();
-  const [photoPillar, ...otherPillars] = pillars;
   const heroRef = useScrollProgress<HTMLElement>("exit");
   const gridRef = useReveal<HTMLDivElement>({ threshold: 0.15 });
 
-  if (!photoPillar || otherPillars.length !== 2) {
+  if (pillars.length !== 3) {
     throw new Error("The studio homepage requires exactly three pillar items.");
   }
 
@@ -62,8 +61,7 @@ export const StudioLanding = ({ pillars, partners }: IStudioLandingProps) => {
           <p>{t("sectionWhatWeDo")}</p>
         </div>
         <div className={styles.grid} ref={gridRef}>
-          <StudioItemCard item={photoPillar} />
-          {otherPillars.map((pillar) => (
+          {pillars.map((pillar) => (
             <StudioItemCard key={pillar.id} item={pillar} />
           ))}
         </div>

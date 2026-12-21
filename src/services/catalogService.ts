@@ -23,6 +23,9 @@ const MAX_PUBLISHER_FACETS = 12;
 const SEARCH_INDEX_CACHE_MS = 60 * 1000;
 const STORE_FILTERS_CACHE_MS = 5 * 60 * 1000;
 
+// Control and format characters (incl. zero-width and bidi overrides).
+const CONTROL_OR_FORMAT_CHAR = /[\p{Cc}\p{Cf}]/u;
+
 const invalid = (message: string): Error => new Error(`CATALOG_INVALID: ${message}`);
 
 const parsePositiveInt = (
@@ -61,7 +64,7 @@ const parseText = (value: string | null, name: string, maxLength: number): strin
 // Produced_by is varchar(50), counted in characters.
 const parsePublisher = (value: string | null): string | undefined => {
   const clean = value?.trim() ?? "";
-  if (/[\p{Cc}\p{Cf}]/u.test(clean)) {
+  if (CONTROL_OR_FORMAT_CHAR.test(clean)) {
     throw invalid("publisher contains invalid characters.");
   }
   if ([...clean].length > MAX_PUBLISHER_LENGTH) {
@@ -239,7 +242,7 @@ export const getStoreFacets: () => Promise<ICatalogFacets> = cacheFor(STORE_FILT
         (publisher) =>
           publisher.count >= MIN_PUBLISHER_ITEMS &&
           [...publisher.name].length <= MAX_PUBLISHER_LENGTH &&
-          !/[\p{Cc}\p{Cf}]/u.test(publisher.name),
+          !CONTROL_OR_FORMAT_CHAR.test(publisher.name),
       )
       .slice(0, MAX_PUBLISHER_FACETS),
   })),

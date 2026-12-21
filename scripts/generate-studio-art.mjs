@@ -11,6 +11,7 @@ import * as fa from "react-icons/fa6";
 import { svgPathBbox } from "svg-path-bbox";
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const outDir = path.join(repo, "public/images/studio");
 
 const themes = {
   yellow: { bg: "#fbbc04", blob: "#f9a602", ink: "#1e1f22", accent: "#f57c00", dots: "#1e1f22" },
@@ -94,11 +95,9 @@ const spot = (kind, [x, y], color) => {
   return `<circle cx="${x}" cy="${y}" r="58" fill="none" stroke="${color}" stroke-width="22"/>`;
 };
 
-const outDir = path.join(repo, "public/images/studio");
-
 for (const [file, iconName, themeName, variant] of art) {
-  const t = themes[themeName];
-  const l = layouts[variant];
+  const theme = themes[themeName];
+  const layout = layouts[variant];
   const icon = iconPaths(iconName);
   const [minX, minY, maxX, maxY] = icon.bbox;
   const scale = ICON_SIZE / Math.max(maxX - minX, maxY - minY);
@@ -109,12 +108,12 @@ for (const [file, iconName, themeName, variant] of art) {
     `<g transform="translate(${(x + dx).toFixed(1)} ${(y + dy).toFixed(1)}) scale(${scale.toFixed(4)})" fill="${fill}">${icon.inner}</g>`;
 
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
-<rect width="${W}" height="${H}" fill="${t.bg}"/>
-<circle cx="${CENTER_X}" cy="${CENTER_Y}" r="${BLOB_RADIUS}" fill="${t.blob}"/>
-${spot(l.spot, l.spotAt, t.accent)}
-${dots(l.dotsAt[0], l.dotsAt[1], t.dots)}
-${place(SHADOW_OFFSET, SHADOW_OFFSET, t.accent)}
-${place(0, 0, t.ink)}
+<rect width="${W}" height="${H}" fill="${theme.bg}"/>
+<circle cx="${CENTER_X}" cy="${CENTER_Y}" r="${BLOB_RADIUS}" fill="${theme.blob}"/>
+${spot(layout.spot, layout.spotAt, theme.accent)}
+${dots(layout.dotsAt[0], layout.dotsAt[1], theme.dots)}
+${place(SHADOW_OFFSET, SHADOW_OFFSET, theme.accent)}
+${place(0, 0, theme.ink)}
 </svg>
 `;
   fs.writeFileSync(path.join(outDir, `${file}.svg`), svg);

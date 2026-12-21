@@ -98,6 +98,8 @@ const toGrade = (value: string | null): string | null => {
   return Number.isInteger(grade) && grade >= 1 && grade <= 12 ? String(grade) : null;
 };
 
+const toGradeNumber = (value: string | null): number | null => Number(toGrade(value)) || null;
+
 const toFinalPrice = (price: number | null, discountPercent: number): number | null =>
   price === null ? null : Math.round(price * (100 - discountPercent)) / 100;
 
@@ -255,7 +257,7 @@ export const catalogRepository: ICatalogRepository = {
         id: row.Item_id,
         categoryId: row.Category_id,
         inStock: Number(row.stock_qty) > 0,
-        grade: Number(toGrade(row.Dasaran)) || null,
+        grade: toGradeNumber(row.Dasaran),
         publisher: emptyToNull(row.Produced_by),
         finalPrice: toFinalPrice(
           row.price === null ? null : Number(row.price),
@@ -283,7 +285,7 @@ export const catalogRepository: ICatalogRepository = {
     const publishers = new Map<string, number>();
     for (const row of rows) {
       const count = Number(row.item_count);
-      const grade = Number(toGrade(row.Dasaran)) || null;
+      const grade = toGradeNumber(row.Dasaran);
       const publisher = emptyToNull(row.Produced_by);
       if (grade !== null) {
         grades.set(grade, (grades.get(grade) ?? 0) + count);

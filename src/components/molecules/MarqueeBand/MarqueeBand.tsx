@@ -22,6 +22,15 @@ const Run = ({ labels }: { labels: string[] }) => (
   </div>
 );
 
+const Tape = ({ className, labels }: { className: string; labels: string[] }) => (
+  <div className={`${styles.tape} ${className}`}>
+    <div className={styles.track}>
+      <Run labels={labels} />
+      <Run labels={labels} />
+    </div>
+  </div>
+);
+
 /**
  * Two crossing printer's tapes of service names. Each tape loops on its own and
  * is pushed sideways by page scroll. Decorative: the same links are in the header.
@@ -33,18 +42,8 @@ export const MarqueeBand = () => {
 
   return (
     <div className={styles.band} ref={bandRef} aria-hidden="true">
-      <div className={`${styles.tape} ${styles.back}`}>
-        <div className={styles.track}>
-          <Run labels={labels} />
-          <Run labels={labels} />
-        </div>
-      </div>
-      <div className={`${styles.tape} ${styles.front}`}>
-        <div className={styles.track}>
-          <Run labels={labels} />
-          <Run labels={labels} />
-        </div>
-      </div>
+      <Tape className={styles.back} labels={labels} />
+      <Tape className={styles.front} labels={labels} />
     </div>
   );
 };

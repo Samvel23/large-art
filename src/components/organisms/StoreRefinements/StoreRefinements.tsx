@@ -29,9 +29,12 @@ const sortLabelKeys: Record<TCatalogSort, TTranslationKey> = {
 const isSort = (value: string): value is TCatalogSort =>
   CATALOG_SORTS.some((sort) => sort === value);
 
+// The grade select's value: "" stands for "All grades".
+const toGradeValue = (grade: number | undefined): string => (grade === undefined ? "" : String(grade));
+
 export const StoreRefinements = ({ query, facets, onNavigate }: IStoreRefinementsProps) => {
   const { t } = useTranslation();
-  const [grade, setGrade] = useState(query.grade === undefined ? "" : String(query.grade));
+  const [grade, setGrade] = useState(toGradeValue(query.grade));
   const [publisher, setPublisher] = useState(query.publisher ?? "");
   const [sort, setSort] = useState<TCatalogSort>(query.sort);
   const [inStockOnly, setInStockOnly] = useState(query.inStockOnly);
@@ -42,7 +45,7 @@ export const StoreRefinements = ({ query, facets, onNavigate }: IStoreRefinement
   const [syncedSignature, setSyncedSignature] = useState(signature);
   if (signature !== syncedSignature) {
     setSyncedSignature(signature);
-    setGrade(query.grade === undefined ? "" : String(query.grade));
+    setGrade(toGradeValue(query.grade));
     setPublisher(query.publisher ?? "");
     setSort(query.sort);
     setInStockOnly(query.inStockOnly);
