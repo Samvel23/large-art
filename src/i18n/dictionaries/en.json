@@ -149,5 +149,22 @@
   "storeDetailYear": "Year",
   "storeDetailBarcode": "Barcode",
   "contactCall": "Call",
-  "contactWrite": "Write"
+  "contactWrite": "Write",
+  "homeHeroImageAlt": "Large-art Studio shopfront at 15 Margaryan Street, Yerevan",
+  "aboutTitle": "About us",
+  "aboutBody": "Large-art Studio is a full-service design, print and media production studio.",
+  "aboutQuote": "“We keep growing and expanding. The trust of our partners comes first for us.”",
+  "aboutStatsLabel": "The studio in numbers",
+  "aboutStatYears": "Years of experience",
+  "aboutStatPartners": "Partners",
+  "aboutStatEmployees": "Employees",
+  "aboutStatHours": "Working hours",
+  "partnersTitle": "Our partners",
+  "partnerOfficial": "Official partner",
+  "partnerYearsOne": "Partner for {count} year",
+  "partnerYearsFew": "Partner for {count} years",
+  "partnerYearsMany": "Partner for {count} years",
+  "partnerYearsOther": "Partner for {count} years",
+  "partnerLogoAlt": "{name} logo",
+  "contactChannelsTitle": "Social media and messengers"
 }

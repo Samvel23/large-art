@@ -19,7 +19,10 @@ const pageCategories: Partial<Record<TStudioPage, IStudioItem["category"][]>> = 
 export const getStudioPageData = async (
   page: TStudioPage,
 ): Promise<IStudioPageData> => {
-  const allItems = await mockStudioRepository.getItems();
+  const [allItems, partners] = await Promise.all([
+    mockStudioRepository.getItems(),
+    page === "home" ? mockStudioRepository.getPartners() : Promise.resolve([]),
+  ]);
   const pillars = allItems.filter((item) => pillarIds.includes(item.id));
   const categories = pageCategories[page];
 
@@ -29,5 +32,5 @@ export const getStudioPageData = async (
       )
     : [];
 
-  return { pillars, items };
+  return { pillars, items, partners };
 };

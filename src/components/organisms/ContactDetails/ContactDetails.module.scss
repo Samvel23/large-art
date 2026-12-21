@@ -1,4 +1,4 @@
-.details {
+div.details {
   display: grid;
   gap: 25px;
 
@@ -7,21 +7,22 @@
     border-bottom: 1px solid var(--color-border);
   }
 
-  h2 {
+  // Out-specifies the global html[lang="hy"] h2 size so these stay small labels.
+  > div > h2 {
     margin: 0 0 6px;
     font-size: 17px;
     font-weight: 800;
   }
 
-  p,
-  a {
+  // :where keeps these defaults weaker than nested components' own styles.
+  :where(p, a) {
     margin: 0;
     color: var(--color-muted);
     font-size: 13px;
     line-height: 1.6;
   }
 
-  a {
+  :where(a) {
     color: var(--color-link);
     text-decoration: none;
   }

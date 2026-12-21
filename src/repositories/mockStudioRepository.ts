@@ -1,4 +1,4 @@
-import type { IStudioItem, IStudioRepository } from "../types/studio";
+import type { IStudioItem, IStudioPartner, IStudioRepository } from "../types/studio";
 
 // TODO(backend): replace with a CMS/DB query (e.g. SELECT from `studio_items`
 // joined with localized titles/descriptions and image URLs). Keep the
@@ -17,12 +17,11 @@ const items: IStudioItem[] = [
       hy: "Լուսանկարահանում, տեսանյութերի արտադրություն և մոնտաժ։",
       ru: "Фотосъёмка, видеопроизводство и монтаж для проектов.",
     },
-    imageUrl:
-      "https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=1400&q=85",
+    imageUrl: "/images/studio/photo-video.svg",
     imageAlt: {
-      en: "Illustrative image for photo and video production",
-      hy: "Լուսանկարահանում և տեսանյութերի արտադրության պատկեր",
-      ru: "Иллюстрация к услугам фото- и видеопроизводства",
+      en: "Illustration of a camera",
+      hy: "Տեսախցիկի նկարազարդում",
+      ru: "Иллюстрация: фотоаппарат",
     },
     href: "/photo-video",
   },
@@ -39,12 +38,11 @@ const items: IStudioItem[] = [
       hy: "Գրաֆիկական դիզայն, փաթեթավորում և տպագիր նյութեր։",
       ru: "Графический дизайн, упаковка и печатная продукция.",
     },
-    imageUrl:
-      "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1400&q=85",
+    imageUrl: "/images/studio/design-print.svg",
     imageAlt: {
-      en: "Illustrative image for graphic design and printing",
-      hy: "Գրաֆիկական դիզայնի և տպագրության պատկեր",
-      ru: "Иллюстрация к графическому дизайну и печати",
+      en: "Illustration of a pen nib",
+      hy: "Գրչածայրի նկարազարդում",
+      ru: "Иллюстрация: перо ручки",
     },
     href: "/design-print",
   },
@@ -61,12 +59,11 @@ const items: IStudioItem[] = [
       hy: "Գրքեր, պիտույքներ, խաղեր և նվերներ։",
       ru: "Книги, канцелярия, игры и подарочные наборы в нашем шоуруме.",
     },
-    imageUrl:
-      "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1400&q=85",
+    imageUrl: "/images/studio/studio-store.svg",
     imageAlt: {
-      en: "Illustrative image for the studio store and showroom",
-      hy: "Խանութի պատկեր",
-      ru: "Иллюстрация к магазину и шоуруму студии",
+      en: "Illustration of a shopfront",
+      hy: "Խանութի նկարազարդում",
+      ru: "Иллюстрация: витрина магазина",
     },
     href: "/store",
   },
@@ -83,12 +80,11 @@ const items: IStudioItem[] = [
       hy: "Ապրանքների և նախագծերի լուսանկարահանում։",
       ru: "Фотосъёмка товаров и проектов студии.",
     },
-    imageUrl:
-      "https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=1200&q=85",
+    imageUrl: "/images/studio/photography.svg",
     imageAlt: {
-      en: "Illustrative image for photography services",
-      hy: "Լուսանկարահանման պատկեր",
-      ru: "Иллюстрация к услугам фотосъёмки",
+      en: "Illustration of a retro camera",
+      hy: "Ռետրո տեսախցիկի նկարազարդում",
+      ru: "Иллюстрация: ретро-фотоаппарат",
     },
   },
   {
@@ -104,12 +100,11 @@ const items: IStudioItem[] = [
       hy: "Տեսանյութերի պլանավորում, նկարահանում և մոնտաժ։",
       ru: "Планирование, съёмка и монтаж видеоматериалов.",
     },
-    imageUrl:
-      "https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=1200&q=85",
+    imageUrl: "/images/studio/video-production.svg",
     imageAlt: {
-      en: "Illustrative image for video production",
-      hy: "Տեսանյութերի արտադրության պատկեր",
-      ru: "Иллюстрация к видеопроизводству",
+      en: "Illustration of a video camera",
+      hy: "Տեսախցիկի նկարազարդում",
+      ru: "Иллюстрация: видеокамера",
     },
   },
   {
@@ -125,12 +120,11 @@ const items: IStudioItem[] = [
       hy: "Կադրերի մոնտաժ և պատրաստի տեսանյութ։",
       ru: "Монтаж материала и сборка готового видео.",
     },
-    imageUrl:
-      "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1200&q=85",
+    imageUrl: "/images/studio/video-editing.svg",
     imageAlt: {
-      en: "Illustrative image for video editing",
-      hy: "Տեսամոնտաժի պատկեր",
-      ru: "Иллюстрация к видеомонтажу",
+      en: "Illustration of a film strip",
+      hy: "Ժապավենի նկարազարդում",
+      ru: "Иллюстрация: киноплёнка",
     },
   },
   {
@@ -146,12 +140,11 @@ const items: IStudioItem[] = [
       hy: "Տպագիր նյութերի, ապրանքային պիտակների և այլ նախագծերի դիզայն։",
       ru: "Дизайн печатных материалов, этикеток и других проектов студии.",
     },
-    imageUrl:
-      "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=85",
+    imageUrl: "/images/studio/graphic-design.svg",
     imageAlt: {
-      en: "Illustrative image for graphic design services",
-      hy: "Գրաֆիկական դիզայնի պատկեր",
-      ru: "Иллюстрация к услугам графического дизайна",
+      en: "Illustration of a paint palette",
+      hy: "Ներկապնակի նկարազարդում",
+      ru: "Иллюстрация: палитра",
     },
   },
   {
@@ -167,12 +160,11 @@ const items: IStudioItem[] = [
       hy: "Նշեք տպագրության չափը, նյութը և քանակը։",
       ru: "Укажите формат, материал и тираж печатного заказа.",
     },
-    imageUrl:
-      "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1200&q=85",
+    imageUrl: "/images/studio/print-services.svg",
     imageAlt: {
-      en: "Illustrative image for print services",
-      hy: "Տպագրական ծառայությունների պատկեր",
-      ru: "Иллюстрация к услугам печати",
+      en: "Illustration of a printer",
+      hy: "Տպիչի նկարազարդում",
+      ru: "Иллюстрация: принтер",
     },
   },
   {
@@ -188,12 +180,11 @@ const items: IStudioItem[] = [
       hy: "Փաթեթավորում և պիտակներ՝ ըստ ապրանքի և տպագրության պահանջների։",
       ru: "Упаковка и этикетки с учётом товара и требований к печати.",
     },
-    imageUrl:
-      "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=1200&q=85",
+    imageUrl: "/images/studio/packaging.svg",
     imageAlt: {
-      en: "Illustrative image for packaging and labels",
-      hy: "Փաթեթավորման և պիտակների պատկեր",
-      ru: "Иллюстрация к упаковке и этикеткам",
+      en: "Illustration of an open box",
+      hy: "Բաց տուփի նկարազարդում",
+      ru: "Иллюстрация: открытая коробка",
     },
   },
   {
@@ -209,12 +200,11 @@ const items: IStudioItem[] = [
       hy: "Ճշտեք գրախանութում հասանելի նվերների տուփերը։",
       ru: "Уточните в шоуруме, какие подарочные наборы доступны сейчас.",
     },
-    imageUrl:
-      "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1200&q=85",
+    imageUrl: "/images/studio/gift-boxes.svg",
     imageAlt: {
-      en: "Illustrative image for studio gift boxes",
-      hy: "Նվերների տուփերի պատկեր",
-      ru: "Иллюстрация к подарочным наборам студии",
+      en: "Illustration of a gift box",
+      hy: "Նվերի տուփի նկարազարդում",
+      ru: "Иллюстрация: подарочная коробка",
     },
   },
   {
@@ -230,12 +220,11 @@ const items: IStudioItem[] = [
       hy: "Ճշտեք գրախանութում հասանելի գրքերը։",
       ru: "Уточните в шоуруме, какие книги сейчас есть в продаже.",
     },
-    imageUrl:
-      "https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&w=1200&q=85",
+    imageUrl: "/images/studio/books.svg",
     imageAlt: {
-      en: "Illustrative image for books in the studio store",
-      hy: "Գրքերի պատկեր",
-      ru: "Иллюстрация к книгам в магазине студии",
+      en: "Illustration of an open book",
+      hy: "Բաց գրքի նկարազարդում",
+      ru: "Иллюстрация: открытая книга",
     },
   },
   {
@@ -251,12 +240,11 @@ const items: IStudioItem[] = [
       hy: "Ճշտեք գրախանութում հասանելի գրենական պիտույքները։",
       ru: "Уточните в шоуруме, какие канцелярские товары сейчас есть в продаже.",
     },
-    imageUrl:
-      "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1200&q=85",
+    imageUrl: "/images/studio/stationery.svg",
     imageAlt: {
-      en: "Illustrative image for stationery in the studio store",
-      hy: "Գրենական պիտույքների պատկեր",
-      ru: "Иллюстрация к канцелярским товарам в магазине студии",
+      en: "Illustration of a pencil",
+      hy: "Մատիտի նկարազարդում",
+      ru: "Иллюстрация: карандаш",
     },
   },
   {
@@ -272,12 +260,11 @@ const items: IStudioItem[] = [
       hy: "Ճշտեք գրախանութում հասանելի խաղերը։",
       ru: "Уточните в шоуруме, какие игры сейчас есть в продаже.",
     },
-    imageUrl:
-      "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=1200&q=85",
+    imageUrl: "/images/studio/games.svg",
     imageAlt: {
-      en: "Illustrative image for games in the studio store",
-      hy: "Խաղերի պատկեր",
-      ru: "Иллюстрация к играм в магазине студии",
+      en: "Illustration of dice",
+      hy: "Զառերի նկարազարդում",
+      ru: "Иллюстрация: игральные кубики",
     },
   },
   {
@@ -293,12 +280,11 @@ const items: IStudioItem[] = [
       hy: "Ինտերիերի դիզայն և տարածքի ձևավորում։",
       ru: "Дизайн интерьера и оформление пространства для вашего проекта.",
     },
-    imageUrl:
-      "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1200&q=85",
+    imageUrl: "/images/studio/interior-design.svg",
     imageAlt: {
-      en: "Illustrative image for interior design services",
-      hy: "Ինտերիերի դիզայնի ծառայությունների պատկեր",
-      ru: "Иллюстрация к услугам дизайна интерьера",
+      en: "Illustration of a sofa",
+      hy: "Բազմոցի նկարազարդում",
+      ru: "Иллюстрация: диван",
     },
   },
   {
@@ -314,12 +300,11 @@ const items: IStudioItem[] = [
       hy: "Քննարկեք կայքի նախագիծը ստուդիայի թիմի հետ։",
       ru: "Обсудите проект сайта с командой студии.",
     },
-    imageUrl:
-      "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85",
+    imageUrl: "/images/studio/website.svg",
     imageAlt: {
-    en: "Illustrative image for website creation services",
-    hy: "Կայքերի պատրաստման ծառայությունների պատկեր",
-    ru: "Иллюстрация к услугам создания сайтов",
+      en: "Illustration of a laptop with code",
+      hy: "Կոդով նոութբուքի նկարազարդում",
+      ru: "Иллюстрация: ноутбук с кодом",
     },
   },
   {
@@ -335,12 +320,11 @@ const items: IStudioItem[] = [
       hy: "Հարցրեք տպագիր նյութերի վերջնամշակման տարբերակների մասին։",
       ru: "Уточните варианты обработки печатных документов и материалов.",
     },
-    imageUrl:
-      "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1200&q=85",
+    imageUrl: "/images/studio/lamination-binding.svg",
     imageAlt: {
-      en: "Illustrative image for lamination and binding",
-      hy: "Լամինացման և կազմարարության պատկեր",
-      ru: "Иллюстрация к ламинации и переплёту",
+      en: "Illustration of stacked sheets",
+      hy: "Թերթերի կույտի նկարազարդում",
+      ru: "Иллюстрация: стопка листов",
     },
   },
   {
@@ -356,12 +340,11 @@ const items: IStudioItem[] = [
       hy: "Տպագիր կրծքանշաններ և բեյջեր թիմերի և կազմակերպությունների համար։",
       ru: "Печатные значки и бейджи для команд и организаций.",
     },
-    imageUrl:
-      "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=85",
+    imageUrl: "/images/studio/badges.svg",
     imageAlt: {
-      en: "Illustrative image for printed badges",
-      hy: "Տպագիր կրծքանշանների պատկեր",
-      ru: "Иллюстрация к печатным значкам",
+      en: "Illustration of a name badge",
+      hy: "Անվանաքարտի նկարազարդում",
+      ru: "Иллюстрация: бейдж",
     },
   },
   {
@@ -377,12 +360,11 @@ const items: IStudioItem[] = [
       hy: "Լուսանկարահանում, տեսանկարահանում և մոնտաժ ձեր նախագծի համար։",
       ru: "Фотосъёмка, видеосъёмка и монтаж для вашего проекта.",
     },
-    imageUrl:
-      "https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=1200&q=85",
+    imageUrl: "/images/studio/photo-video-service.svg",
     imageAlt: {
-      en: "Illustrative image for photo and video production",
-      hy: "Լուսանկարահանման և տեսանյութերի արտադրության պատկեր",
-      ru: "Иллюстрация к фото- и видеопроизводству",
+      en: "Illustration of a clapperboard",
+      hy: "Կինոհարվածիչի նկարազարդում",
+      ru: "Иллюстрация: хлопушка",
     },
   },
   {
@@ -398,12 +380,11 @@ const items: IStudioItem[] = [
       hy: "Հարցրեք պատուհանների և ապակե մակերեսների թաղանթապատման հնարավորությունների մասին։",
       ru: "Уточните варианты оклейки окон и стеклянных поверхностей плёнкой.",
     },
-    imageUrl:
-      "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85",
+    imageUrl: "/images/studio/window-film.svg",
     imageAlt: {
-      en: "Illustrative image for window film services",
-      hy: "Ապակիների թաղանթապատման ծառայությունների պատկեր",
-      ru: "Иллюстрация к услугам оклейки стекла плёнкой",
+      en: "Illustration of a window",
+      hy: "Պատուհանի նկարազարդում",
+      ru: "Иллюстрация: окно",
     },
   },
   {
@@ -419,12 +400,11 @@ const items: IStudioItem[] = [
       hy: "Կապվեք մեզ հետ՝ հասանելի դասընթացների մասին տեղեկանալու համար։",
       ru: "Свяжитесь с нами, чтобы узнать о доступных курсах студии.",
     },
-    imageUrl:
-      "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1200&q=85",
+    imageUrl: "/images/studio/training.svg",
     imageAlt: {
-      en: "Illustrative image for studio training courses",
-      hy: "Ստուդիայի դասընթացների պատկեր",
-      ru: "Иллюстрация к обучающим курсам студии",
+      en: "Illustration of a trainer at a board",
+      hy: "Գրատախտակի մոտ դասընթացավարի նկարազարդում",
+      ru: "Иллюстрация: преподаватель у доски",
     },
   },
   {
@@ -440,16 +420,33 @@ const items: IStudioItem[] = [
       hy: "Հարցրեք նախագծի կամ փաթեթավորման համար տպագիր ժապավենների մասին։",
       ru: "Уточните возможность печати на лентах для проекта или упаковки.",
     },
-    imageUrl:
-      "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1200&q=85",
+    imageUrl: "/images/studio/ribbon-printing.svg",
     imageAlt: {
-      en: "Illustrative image for ribbon printing",
-      hy: "Ժապավենների տպագրության պատկեր",
-      ru: "Иллюстрация к печати на лентах",
+      en: "Illustration of a ribbon",
+      hy: "Ժապավենի նկարազարդում",
+      ru: "Иллюстрация: лента",
     },
   },
 ];
 
+// Taken from largeart.org (2026-12). Years are as published there; update them yearly.
+const partners: IStudioPartner[] = [
+  { id: "emark", name: "emark", logoUrl: "/images/partners/emark.webp", partnerYears: null },
+  { id: "yerevan-city", name: "Yerevan City", logoUrl: "/images/partners/yerevan-city.png", partnerYears: 1 },
+  { id: "viridian", name: "Viridian", logoUrl: "/images/partners/viridian.webp", partnerYears: 1 },
+  {
+    id: "rozelita-eltaroz",
+    name: "Rozelita-Eltaroz",
+    logoUrl: "/images/partners/rozelita-eltaroz.webp",
+    partnerYears: 13,
+  },
+  { id: "velvet", name: "Velvet", logoUrl: "/images/partners/velvet.webp", partnerYears: 7 },
+  { id: "yerevibe", name: "YereVibe", logoUrl: "/images/partners/yerevibe.webp", partnerYears: 1 },
+  { id: "murzilka", name: "Murzilka", logoUrl: "/images/partners/murzilka.webp", partnerYears: 4 },
+  { id: "sparapet", name: "Sparapet", logoUrl: "/images/partners/sparapet.webp", partnerYears: 1 },
+];
+
 export const mockStudioRepository: IStudioRepository = {
-  getItems: async () => Promise.resolve(items),
+  getItems: async () => items,
+  getPartners: async () => partners,
 };

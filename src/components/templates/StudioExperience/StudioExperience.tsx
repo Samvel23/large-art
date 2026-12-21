@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import type { IStudioPageData, TStudioPage } from "../../../types/studio";
+import { ScrollProgress } from "../../atoms/ScrollProgress/ScrollProgress";
 import { SiteHeader } from "../../organisms/SiteHeader/SiteHeader";
 import { SiteFooter } from "../../organisms/SiteFooter/SiteFooter";
 import { StudioLanding } from "../../organisms/StudioLanding/StudioLanding";
@@ -20,10 +21,11 @@ export const StudioExperience = ({
   catalog,
 }: IStudioExperienceProps) => (
   <div className={styles.page} id="top">
+    <ScrollProgress />
     <SiteHeader />
     <main>
       {route === "home" ? (
-        <StudioLanding pillars={data.pillars} />
+        <StudioLanding pillars={data.pillars} partners={data.partners} />
       ) : (
         <StudioPageContent route={route} data={data} catalog={catalog} />
       )}

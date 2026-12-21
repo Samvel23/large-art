@@ -149,5 +149,22 @@
   "storeDetailYear": "Год",
   "storeDetailBarcode": "Штрихкод",
   "contactCall": "Позвонить",
-  "contactWrite": "Написать"
+  "contactWrite": "Написать",
+  "homeHeroImageAlt": "Вход в Large-art Studio, улица Маргаряна, 15, Ереван",
+  "aboutTitle": "О нас",
+  "aboutBody": "Large-art Studio — студия полного цикла: дизайн, печать и медиапроизводство.",
+  "aboutQuote": "«Мы постоянно развиваемся и расширяемся. Доверие партнёров для нас на первом месте.»",
+  "aboutStatsLabel": "Студия в цифрах",
+  "aboutStatYears": "Лет опыта",
+  "aboutStatPartners": "Партнёров",
+  "aboutStatEmployees": "Сотрудников",
+  "aboutStatHours": "Часы работы",
+  "partnersTitle": "Наши партнёры",
+  "partnerOfficial": "Официальный партнёр",
+  "partnerYearsOne": "Партнёр {count} год",
+  "partnerYearsFew": "Партнёр {count} года",
+  "partnerYearsMany": "Партнёр {count} лет",
+  "partnerYearsOther": "Партнёр {count} года",
+  "partnerLogoAlt": "Логотип {name}",
+  "contactChannelsTitle": "Соцсети и мессенджеры"
 }

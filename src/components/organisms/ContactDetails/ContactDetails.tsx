@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslation } from "../../../i18n/LocaleProvider";
+import { ContactChannels } from "../../molecules/ContactChannels/ContactChannels";
 import { CopyableValue } from "../../molecules/CopyableValue/CopyableValue";
 import styles from "./ContactDetails.module.scss";
 
@@ -28,6 +29,10 @@ export const ContactDetails = () => {
           value={t("contactEmail")}
           action={{ href: `mailto:${t("contactEmail")}`, label: t("contactWrite") }}
         />
+      </div>
+      <div>
+        <h2>{t("contactChannelsTitle")}</h2>
+        <ContactChannels />
       </div>
     </div>
   );

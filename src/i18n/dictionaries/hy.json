@@ -149,5 +149,22 @@
   "storeDetailYear": "Տարի",
   "storeDetailBarcode": "Շտրիխ-կոդ",
   "contactCall": "Զանգել",
-  "contactWrite": "Գրել"
+  "contactWrite": "Գրել",
+  "homeHeroImageAlt": "Large-art Studio խանութի մուտքը՝ Մարգարյան 15, Երևան",
+  "aboutTitle": "Մեր մասին",
+  "aboutBody": "Դիզայն, տպագրություն և մեդիա արտադրություն՝ մեկ ստուդիայում։",
+  "aboutQuote": "«Մենք մշտապես զարգանում և ընդլայնվում ենք։ Գործընկերների վստահությունն առաջնային է մեզ համար։»",
+  "aboutStatsLabel": "Ստուդիան թվերով",
+  "aboutStatYears": "Տարվա փորձ",
+  "aboutStatPartners": "Գործընկերներ",
+  "aboutStatEmployees": "Աշխատակիցներ",
+  "aboutStatHours": "Աշխատանքային ժամեր",
+  "partnersTitle": "Մեր գործընկերները",
+  "partnerOfficial": "Պաշտոնական գործընկեր",
+  "partnerYearsOne": "{count} տարվա գործընկեր",
+  "partnerYearsFew": "{count} տարվա գործընկեր",
+  "partnerYearsMany": "{count} տարվա գործընկեր",
+  "partnerYearsOther": "{count} տարվա գործընկեր",
+  "partnerLogoAlt": "{name} լոգո",
+  "contactChannelsTitle": "Սոցիալական ցանցեր և մեսենջերներ"
 }

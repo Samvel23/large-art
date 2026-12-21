@@ -21,13 +21,23 @@ export interface IStudioItem {
   href?: string;
 }
 
+export interface IStudioPartner {
+  id: string;
+  name: string;
+  logoUrl: string;
+  /** Years of partnership; null marks the official partner. */
+  partnerYears: number | null;
+}
+
 export interface IStudioPageData {
   pillars: IStudioItem[];
   items: IStudioItem[];
+  partners: IStudioPartner[];
 }
 
 export interface IStudioRepository {
   getItems: () => Promise<IStudioItem[]>;
+  getPartners: () => Promise<IStudioPartner[]>;
 }
 
 export interface IInquiry {
