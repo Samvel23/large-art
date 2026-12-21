@@ -5,17 +5,17 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useTranslation } from "../../../i18n/LocaleProvider";
 import { buildStoreHref } from "../../../lib/storeHref";
-import type { ICatalogItem, ICatalogItemPage } from "../../../types/catalog";
+import type { ICatalogItem, ICatalogItemPage, ICatalogItemQuery } from "../../../types/catalog";
 import { StateMessage } from "../../molecules/StateMessage/StateMessage";
 import { StoreProductCard } from "../../molecules/StoreProductCard/StoreProductCard";
 import { StoreProductDialog } from "../../molecules/StoreProductDialog/StoreProductDialog";
 import { STORE_CATALOG_ANCHOR } from "../StoreFilters/StoreFilters";
+import { Icon } from "../../atoms/Icon/Icon";
 import styles from "./StoreProductList.module.scss";
 
 interface IStoreProductListProps {
   page: ICatalogItemPage;
-  categoryId?: number;
-  search?: string;
+  query: ICatalogItemQuery;
 }
 
 interface IStoreProductListSkeletonProps {
@@ -30,7 +30,7 @@ const scrollToCatalog = () => {
   }
 };
 
-export const StoreProductList = ({ page, categoryId, search }: IStoreProductListProps) => {
+export const StoreProductList = ({ page, query }: IStoreProductListProps) => {
   const { t } = useTranslation();
   const [openItem, setOpenItem] = useState<ICatalogItem | null>(null);
   const totalPages = Math.max(1, Math.ceil(page.total / page.pageSize));
@@ -39,8 +39,8 @@ export const StoreProductList = ({ page, categoryId, search }: IStoreProductList
     <div>
       <div className={styles.summary}>
         <p role="status">{t("storeResultCount").replace("{count}", String(page.total))}</p>
-        {search ? (
-          <Link href={buildStoreHref({ categoryId })} prefetch={false} scroll={false}>
+        {query.search ? (
+          <Link href={buildStoreHref({ ...query, search: undefined, page: undefined })} prefetch={false} scroll={false}>
             {t("storeSearchClear")}
           </Link>
         ) : null}
@@ -58,7 +58,7 @@ export const StoreProductList = ({ page, categoryId, search }: IStoreProductList
           }
         />
       ) : (
-        <div className={styles.grid}>
+        <div className={`${styles.grid} ${styles.enter}`}>
           {page.items.map((item) => (
             <StoreProductCard key={item.id} item={item} onOpen={setOpenItem} />
           ))}
@@ -69,13 +69,13 @@ export const StoreProductList = ({ page, categoryId, search }: IStoreProductList
         <nav className={styles.pagination} aria-label={t("storePaginationLabel")}>
           {page.page > 1 ? (
             <Link
-              href={buildStoreHref({ categoryId, search, page: page.page - 1 })}
+              href={buildStoreHref({ ...query, page: page.page - 1 })}
               prefetch={false}
               scroll={false}
               onClick={scrollToCatalog}
               rel="prev"
             >
-              <span aria-hidden="true">←</span> {t("storePrevious")}
+              <Icon name="arrowLeft" /> {t("storePrevious")}
             </Link>
           ) : (
             <span />
@@ -87,13 +87,13 @@ export const StoreProductList = ({ page, categoryId, search }: IStoreProductList
           </span>
           {page.page < totalPages ? (
             <Link
-              href={buildStoreHref({ categoryId, search, page: page.page + 1 })}
+              href={buildStoreHref({ ...query, page: page.page + 1 })}
               prefetch={false}
               scroll={false}
               onClick={scrollToCatalog}
               rel="next"
             >
-              {t("storeNext")} <span aria-hidden="true">→</span>
+              {t("storeNext")} <Icon name="arrowRight" />
             </Link>
           ) : (
             <span />

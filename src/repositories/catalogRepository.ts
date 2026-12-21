@@ -2,10 +2,12 @@ import type { RowDataPacket } from "mysql2/promise";
 import { getDb } from "../lib/db";
 import type {
   ICatalogCategory,
+  ICatalogFacets,
   ICatalogItem,
   ICatalogItemQuery,
   ICatalogRepository,
   ICatalogSearchRow,
+  TCatalogSort,
 } from "../types/catalog";
 
 // Category 0 ("temp") holds unsorted items; services (printing etc.) are not sold online.
@@ -62,6 +64,9 @@ interface IItemRow extends RowDataPacket {
 interface ISearchRow extends RowDataPacket {
   Item_id: number;
   Category_id: number;
+  Dasaran: string | null;
+  Discount_percent: number;
+  price: number | null;
   Bar_code: string;
   Item_name: string;
   Autor: string | null;
@@ -69,6 +74,12 @@ interface ISearchRow extends RowDataPacket {
   Explanation: string | null;
   Tarberak: string | null;
   stock_qty: number;
+}
+
+interface IFacetRow extends RowDataPacket {
+  Dasaran: string | null;
+  Produced_by: string | null;
+  item_count: number;
 }
 
 interface ICategoryRow extends RowDataPacket {
@@ -86,6 +97,9 @@ const toGrade = (value: string | null): string | null => {
   const grade = Number(value?.replace(/[^\d]/g, ""));
   return Number.isInteger(grade) && grade >= 1 && grade <= 12 ? String(grade) : null;
 };
+
+const toFinalPrice = (price: number | null, discountPercent: number): number | null =>
+  price === null ? null : Math.round(price * (100 - discountPercent)) / 100;
 
 const toImageUrl = (fileName: string | null): string | null => {
   const file = emptyToNull(fileName);
@@ -111,11 +125,22 @@ const toItem = (row: IItemRow): ICatalogItem => {
     imageUrl: toImageUrl(row.Item_image),
     price,
     discountPercent,
-    finalPrice:
-      price === null ? null : Math.round(price * (100 - discountPercent)) / 100,
+    finalPrice: toFinalPrice(price, discountPercent),
     isPromo: row.Is_promo === 1,
     inStock: Number(row.stock_qty) > 0,
   };
+};
+
+// Same digits-only rule as toGrade, applied in SQL so "5," and "5" filter together.
+const GRADE_SQL = "CAST(REGEXP_REPLACE(COALESCE(i.Dasaran, ''), '[^0-9]', '') AS UNSIGNED)";
+
+// Stock first, then the chosen price order; unpriced items always sink within their group.
+const ORDER_BY: Record<TCatalogSort, string> = {
+  default: "(COALESCE(stock.qty, 0) > 0) DESC, i.Is_promo DESC, i.Item_name, i.Item_id",
+  price_asc: `(COALESCE(stock.qty, 0) > 0) DESC, (price.Price IS NULL),
+    price.Price * (100 - i.Discount_percent) ASC, i.Item_name, i.Item_id`,
+  price_desc: `(COALESCE(stock.qty, 0) > 0) DESC, (price.Price IS NULL),
+    price.Price * (100 - i.Discount_percent) DESC, i.Item_name, i.Item_id`,
 };
 
 const escapeLike = (value: string): string => value.replace(/[\\%_]/g, "\\$&");
@@ -159,6 +184,16 @@ export const catalogRepository: ICatalogRepository = {
       params.push(like, like, query.search);
     }
 
+    if (query.grade !== undefined) {
+      conditions.push(`${GRADE_SQL} = ?`);
+      params.push(query.grade);
+    }
+
+    if (query.publisher) {
+      conditions.push("i.Produced_by = ?");
+      params.push(query.publisher);
+    }
+
     if (query.inStockOnly) {
       conditions.push("COALESCE(stock.qty, 0) > 0");
     }
@@ -170,7 +205,7 @@ export const catalogRepository: ICatalogRepository = {
       db.query<RowDataPacket[]>(`SELECT COUNT(*) AS total ${ITEM_FROM} ${where}`, params),
       db.query<IItemRow[]>(
         `SELECT ${ITEM_COLUMNS} ${ITEM_FROM} ${where}
-         ORDER BY (COALESCE(stock.qty, 0) > 0) DESC, i.Is_promo DESC, i.Item_name, i.Item_id
+         ORDER BY ${ORDER_BY[query.sort]}
          LIMIT ? OFFSET ?`,
         [...params, query.pageSize, (query.page - 1) * query.pageSize],
       ),
@@ -207,12 +242,10 @@ export const catalogRepository: ICatalogRepository = {
 
   getSearchRows: async () => {
     const [rows] = await getDb().query<ISearchRow[]>(
-      `SELECT i.Item_id, i.Category_id, i.Bar_code, i.Item_name, i.Autor, i.Produced_by,
-              i.Explanation, i.Tarberak, COALESCE(stock.qty, 0) AS stock_qty
-       FROM items i
-       LEFT JOIN (
-         SELECT Item_id, SUM(Q_ty) AS qty FROM daily_cases GROUP BY Item_id
-       ) stock ON stock.Item_id = i.Item_id
+      `SELECT i.Item_id, i.Category_id, i.Dasaran, i.Bar_code, i.Item_name, i.Autor,
+              i.Produced_by, i.Explanation, i.Tarberak, i.Discount_percent,
+              COALESCE(stock.qty, 0) AS stock_qty, price.Price AS price
+       ${ITEM_FROM}
        WHERE ${STORE_WHERE}`,
       [TEMP_CATEGORY_ID, SERVICE_KIND],
     );
@@ -222,6 +255,12 @@ export const catalogRepository: ICatalogRepository = {
         id: row.Item_id,
         categoryId: row.Category_id,
         inStock: Number(row.stock_qty) > 0,
+        grade: Number(toGrade(row.Dasaran)) || null,
+        publisher: emptyToNull(row.Produced_by),
+        finalPrice: toFinalPrice(
+          row.price === null ? null : Number(row.price),
+          Number(row.Discount_percent),
+        ),
         barcode: row.Bar_code,
         name: row.Item_name,
         details: [row.Autor, row.Produced_by, row.Explanation, row.Tarberak]
@@ -229,5 +268,36 @@ export const catalogRepository: ICatalogRepository = {
           .join(" "),
       }),
     );
+  },
+
+  getFacets: async () => {
+    const [rows] = await getDb().query<IFacetRow[]>(
+      `SELECT i.Dasaran, i.Produced_by, COUNT(*) AS item_count
+       FROM items i
+       WHERE ${STORE_WHERE}
+       GROUP BY i.Dasaran, i.Produced_by`,
+      [TEMP_CATEGORY_ID, SERVICE_KIND],
+    );
+
+    const grades = new Map<number, number>();
+    const publishers = new Map<string, number>();
+    for (const row of rows) {
+      const count = Number(row.item_count);
+      const grade = Number(toGrade(row.Dasaran)) || null;
+      const publisher = emptyToNull(row.Produced_by);
+      if (grade !== null) {
+        grades.set(grade, (grades.get(grade) ?? 0) + count);
+      }
+      if (publisher !== null) {
+        publishers.set(publisher, (publishers.get(publisher) ?? 0) + count);
+      }
+    }
+
+    return {
+      grades: [...grades].map(([grade, count]) => ({ grade, count })).sort((a, b) => a.grade - b.grade),
+      publishers: [...publishers]
+        .map(([name, count]) => ({ name, count }))
+        .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name)),
+    } satisfies ICatalogFacets;
   },
 };

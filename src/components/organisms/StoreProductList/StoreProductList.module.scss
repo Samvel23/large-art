@@ -1,3 +1,5 @@
+@use "../../../styles/mixins";
+
 .summary {
   display: flex;
   min-width: 0;
@@ -55,24 +57,11 @@
 }
 
 .srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+  @include mixins.visually-hidden;
 }
 
 .bar {
-  display: block;
-  background: linear-gradient(
-    90deg,
-    var(--color-raised) 0%,
-    var(--color-border) 50%,
-    var(--color-raised) 100%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 1.4s ease-in-out infinite;
+  @include mixins.skeleton-bar;
 }
 
 .countBar {
@@ -117,9 +106,25 @@
   margin-top: 26px;
 }
 
-@keyframes shimmer {
-  to {
-    background-position: -200% 0;
+.enter > * {
+  animation: card-in 500ms cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  @for $i from 2 through 8 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{($i - 1) * 35}ms;
+    }
+  }
+
+  // Later cards share the last delay so a full page never waits long.
+  &:nth-child(n + 9) {
+    animation-delay: 280ms;
+  }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    translate: 0 14px;
   }
 }
 
@@ -153,11 +158,5 @@
 
   .skeletonAction {
     margin-top: 18px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bar {
-    animation: none;
   }
 }

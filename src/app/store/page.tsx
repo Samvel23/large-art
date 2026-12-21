@@ -15,10 +15,16 @@ import { checkClientRateLimit } from "../../lib/rateLimit";
 import {
   getCatalogItems,
   getStoreCategories,
+  getStoreFacets,
   parseStoreQuery,
 } from "../../services/catalogService";
 import { getStudioPageData } from "../../services/studioService";
-import type { ICatalogCategory, ICatalogItemPage, ICatalogItemQuery } from "../../types/catalog";
+import type {
+  ICatalogCategory,
+  ICatalogFacets,
+  ICatalogItemPage,
+  ICatalogItemQuery,
+} from "../../types/catalog";
 
 interface IStoreSectionProps {
   query: ICatalogItemQuery;
@@ -27,15 +33,14 @@ interface IStoreSectionProps {
 // Database failures stay inside the catalog: the hero, header and footer keep rendering.
 const StoreFiltersSection = async ({ query }: IStoreSectionProps) => {
   let categories: ICatalogCategory[] = [];
+  let facets: ICatalogFacets = { grades: [], publishers: [] };
   try {
-    categories = await getStoreCategories();
+    [categories, facets] = await Promise.all([getStoreCategories(), getStoreFacets()]);
   } catch (error) {
-    console.error("Unable to load store categories.", error);
+    console.error("Unable to load store filters.", error);
   }
 
-  return (
-    <StoreFilters categories={categories} categoryId={query.categoryId} search={query.search} />
-  );
+  return <StoreFilters categories={categories} facets={facets} query={query} />;
 };
 
 // Live search fires a request per typing pause; 240/min per IP is far above human use.
@@ -56,14 +61,22 @@ const StoreProductsSection = async ({ query }: IStoreSectionProps) => {
     return <StoreCatalogUnavailable />;
   }
 
-  return <StoreProductList page={page} categoryId={query.categoryId} search={query.search} />;
+  return <StoreProductList page={page} query={query} />;
 };
 
 const StorePage = async ({ searchParams }: PageProps<"/store">) => {
   const query = parseStoreQuery(await searchParams);
   const data = await getStudioPageData("store");
   // A new key per filter/page remounts the boundary, so the product skeleton shows on every navigation.
-  const productsKey = `${query.categoryId ?? "all"}|${query.search ?? ""}|${query.page}`;
+  const productsKey = [
+    query.categoryId ?? "all",
+    query.search ?? "",
+    query.grade ?? "",
+    query.publisher ?? "",
+    query.inStockOnly ? "stock" : "",
+    query.sort,
+    query.page,
+  ].join("|");
 
   return (
     <StudioExperience

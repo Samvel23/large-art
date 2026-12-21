@@ -1,3 +1,6 @@
+@use "../../../styles/mixins";
+@use "../../../styles/variables" as vars;
+
 .toolbar {
   scroll-margin-top: 16px;
   display: flex;
@@ -19,7 +22,7 @@
     min-height: 44px;
     align-items: center;
     padding: 0 15px;
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--color-field-border);
     background: var(--color-surface);
     color: var(--color-ink);
     font-size: 12px;
@@ -69,12 +72,12 @@
     min-height: 48px;
     flex: 1;
     padding: 0 44px 0 14px;
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--color-field-border);
     border-right: 0;
     background: var(--color-paper);
     color: var(--color-ink);
     font: inherit;
-    font-family: var(--font-sans), var(--font-armenian), var(--font-sans-fallback), sans-serif;
+    font-family: vars.$product-font;
     font-size: 13px;
 
     &::placeholder {
@@ -136,15 +139,7 @@
 }
 
 .bar {
-  display: block;
-  background: linear-gradient(
-    90deg,
-    var(--color-raised) 0%,
-    var(--color-border) 50%,
-    var(--color-raised) 100%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 1.4s ease-in-out infinite;
+  @include mixins.skeleton-bar;
 }
 
 .chip {
@@ -158,12 +153,6 @@
 
 .fieldBar {
   height: 48px;
-}
-
-@keyframes shimmer {
-  to {
-    background-position: -200% 0;
-  }
 }
 
 @media (max-width: 700px) {
@@ -185,11 +174,5 @@
     .chip {
       flex: none;
     }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bar {
-    animation: none;
   }
 }
