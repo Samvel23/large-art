@@ -86,14 +86,17 @@ export const getClientIp = (headers: Headers): string | null => {
   if (!warnedMissingIp && process.env.NODE_ENV === "production") {
     warnedMissingIp = true;
     console.warn(
-      "Rate limiting skipped: no client IP in X-Forwarded-For. Check TRUSTED_PROXY_HOPS and the proxy setup.",
+      "No client IP in X-Forwarded-For: rate limits fall back to one shared bucket. Check TRUSTED_PROXY_HOPS and the proxy setup.",
     );
   }
   return null;
 };
 
-// Without a trustworthy IP every visitor would share one bucket and block each other,
-// so unidentified requests are not limited (fail open).
+// Requests without a trustworthy IP (proxy misconfigured, or a local proxy hiding the client)
+// share one bucket per scope with a higher ceiling: real visitors are not blocked by each other
+// at normal traffic, but a flood can no longer bypass the limit entirely.
+const UNIDENTIFIED_LIMIT_FACTOR = 10;
+
 export const checkClientRateLimit = (
   headers: Headers,
   scope: string,
@@ -101,7 +104,28 @@ export const checkClientRateLimit = (
   windowMs: number,
 ): IRateLimitResult => {
   const ip = getClientIp(headers);
-  return ip ? checkRateLimit(`${scope}:${ip}`, limit, windowMs) : notLimited;
+  return ip
+    ? checkRateLimit(`${scope}:${ip}`, limit, windowMs)
+    : checkRateLimit(`${scope}:unidentified`, limit * UNIDENTIFIED_LIMIT_FACTOR, windowMs);
+};
+
+// Inquiries are mailed to the studio: few per visitor, and a site-wide cap that also holds when
+// the client IP is unknown or spoofed, so the inbox can never be flooded.
+const INQUIRY_CLIENT_LIMIT = 5;
+const INQUIRY_GLOBAL_LIMIT = 50;
+const INQUIRY_WINDOW_MS = 10 * 60 * 1000;
+
+export const rejectIfInquiryRateLimited = (headers: Headers): Response | null => {
+  const perClient = checkClientRateLimit(headers, "inquiry", INQUIRY_CLIENT_LIMIT, INQUIRY_WINDOW_MS);
+  const result = perClient.limited
+    ? perClient
+    : checkRateLimit("inquiry:all", INQUIRY_GLOBAL_LIMIT, INQUIRY_WINDOW_MS);
+  return result.limited
+    ? Response.json(
+        { error: "Too many requests. Try again later." },
+        { status: 429, headers: { "Retry-After": String(result.retryAfterSeconds) } },
+      )
+    : null;
 };
 
 const API_LIMIT = 120;
@@ -119,5 +143,28 @@ export const rejectIfRateLimited = (headers: Headers): Response | null => {
         { error: "Too many requests. Try again shortly." },
         { status: 429, headers: { "Retry-After": String(retryAfterSeconds) } },
       )
+    : null;
+};
+
+// Page renders (every page is rendered per request for the CSP nonce). 600/min per IP is ten
+// per second, far above browsing, so shared addresses (offices, mobile carrier NAT) stay fine.
+const PAGE_LIMIT = 600;
+const PAGE_WINDOW_MS = 60 * 1000;
+
+export const rejectIfPageRateLimited = (headers: Headers): Response | null => {
+  const { limited, retryAfterSeconds } = checkClientRateLimit(
+    headers,
+    "page",
+    PAGE_LIMIT,
+    PAGE_WINDOW_MS,
+  );
+  return limited
+    ? new Response("Too many requests. Try again shortly.", {
+        status: 429,
+        headers: {
+          "Content-Type": "text/plain; charset=utf-8",
+          "Retry-After": String(retryAfterSeconds),
+        },
+      })
     : null;
 };

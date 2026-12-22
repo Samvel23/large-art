@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import type { ReactNode } from "react";
 import { Noto_Sans, Noto_Sans_Armenian } from "next/font/google";
 import { LocaleProvider } from "../i18n/LocaleProvider";
@@ -37,27 +38,35 @@ const themePreferenceScript = `(() => {
 })();`;
 
 export const metadata: Metadata = {
-  title: "Large-art Studio | Print, Design, Photo & Video in Yerevan",
+  title: "Large-art Studio | Տպագրություն, դիզայն, լուսանկար և տեսանկարահանում Երևանում",
   description:
-    "Explore printing, graphic design, photography, video production and studio goods at Large-art Studio in Yerevan.",
+    "Տպագրություն, գրաֆիկական դիզայն, լուսանկարչություն, տեսանկարահանում և գրախանութ Large-art Studio-ում, Երևան։",
 };
 
-const RootLayout = ({ children }: TRootLayoutProps) => (
-  <html
-    lang="en"
-    data-theme="dark"
-    suppressHydrationWarning
-    className={`${notoSans.variable} ${notoSansArmenian.variable}`}
-  >
-    <head>
-      <script dangerouslySetInnerHTML={{ __html: themePreferenceScript }} />
-    </head>
-    <body>
-      <ThemeProvider>
-        <LocaleProvider>{children}</LocaleProvider>
-      </ThemeProvider>
-    </body>
-  </html>
-);
+// Armenian is the default and server-rendered language (Language law Art. 4, Advertising law
+// Art. 5: Armenian first); visitors can switch to English or Russian.
+const RootLayout = async ({ children }: TRootLayoutProps) => {
+  // Set by src/proxy.ts. Reading request headers also makes every page render per request,
+  // which a per-request CSP nonce needs.
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
+
+  return (
+    <html
+      lang="hy"
+      data-theme="dark"
+      suppressHydrationWarning
+      className={`${notoSans.variable} ${notoSansArmenian.variable}`}
+    >
+      <head>
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: themePreferenceScript }} />
+      </head>
+      <body>
+        <ThemeProvider>
+          <LocaleProvider>{children}</LocaleProvider>
+        </ThemeProvider>
+      </body>
+    </html>
+  );
+};
 
 export default RootLayout;

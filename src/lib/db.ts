@@ -21,6 +21,10 @@ export const getDb = (): mysql.Pool => {
       database: requireEnv("DB_NAME"),
       charset: "utf8mb4",
       connectionLimit: 5,
+      // Under a flood or a slow database, fail fast instead of queueing requests without limit:
+      // the 101st waiting query is rejected and the page shows "catalog unavailable".
+      queueLimit: 100,
+      connectTimeout: 10_000,
       decimalNumbers: true,
     });
   }
