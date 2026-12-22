@@ -4,7 +4,7 @@ import {
   getFileExtension,
   validateAttachments,
 } from "../lib/attachmentRules";
-import { mockInquiryRepository } from "../repositories/mockInquiryRepository";
+import { smtpInquiryRepository } from "../repositories/smtpInquiryRepository";
 import type { IInquiry } from "../types/studio";
 
 const isInquiry = (value: unknown): value is IInquiry => {
@@ -22,6 +22,7 @@ const isInquiry = (value: unknown): value is IInquiry => {
     (inquiry.topic === undefined || typeof inquiry.topic === "string") &&
     (inquiry.company === undefined || typeof inquiry.company === "string") &&
     (inquiry.consent === undefined || typeof inquiry.consent === "boolean") &&
+    (inquiry.website === undefined || typeof inquiry.website === "string") &&
     (inquiry.attachmentNames === undefined ||
       (Array.isArray(inquiry.attachmentNames) &&
         inquiry.attachmentNames.every((name) => typeof name === "string"))) &&
@@ -44,6 +45,12 @@ const isInquiry = (value: unknown): value is IInquiry => {
 export const createInquiry = async (value: unknown): Promise<void> => {
   if (!isInquiry(value)) {
     throw new Error("INQUIRY_INVALID: Please provide a valid inquiry.");
+  }
+
+  // Honeypot: people never see the "website" field, bots fill it. Answer as if it was sent,
+  // so the bot learns nothing, and drop it.
+  if (value.website) {
+    return;
   }
 
   const inquiry: IInquiry = {
@@ -73,7 +80,8 @@ export const createInquiry = async (value: unknown): Promise<void> => {
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inquiry.email)) ||
     inquiry.phone.length > 40 ||
     (inquiry.topic?.length ?? 0) > 100 ||
-    (inquiry.topic === "data-matrix-printing" && inquiry.consent !== true) ||
+    // Personal data law Art. 8-9: processing needs the visitor's consent, on every form.
+    inquiry.consent !== true ||
     (inquiry.attachmentNames?.some((name) =>
       name.length === 0 || name.length > 255 ||
       !(ATTACHMENT_EXTENSIONS as readonly string[]).includes(getFileExtension(name))
@@ -95,5 +103,5 @@ export const createInquiry = async (value: unknown): Promise<void> => {
     throw new Error("INQUIRY_INVALID: Inquiry fields are invalid.");
   }
 
-  await mockInquiryRepository.create(inquiry);
+  await smtpInquiryRepository.create(inquiry);
 };
