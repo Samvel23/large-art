@@ -3,6 +3,7 @@
 import { Fragment, type CSSProperties } from "react";
 import { useTranslation, type TTranslationKey } from "../../../i18n/LocaleProvider";
 import { useReveal, useScrollProgress } from "../../../lib/motion";
+import { StudioFacts } from "../../molecules/StudioFacts/StudioFacts";
 import styles from "./StudioAbout.module.scss";
 
 interface IStudioStat {
@@ -11,12 +12,13 @@ interface IStudioStat {
   label: TTranslationKey;
 }
 
-// Figures as published on largeart.org (2026-12).
+// Figures as published on largeart.org (2026-12), confirmed by the owner. The last tile follows
+// the real opening hours (src/lib/sellerInfo.ts): open every day, not around the clock.
 const stats: IStudioStat[] = [
   { value: 13, suffix: "+", label: "aboutStatYears" },
   { value: 40, suffix: "+", label: "aboutStatPartners" },
   { value: 4, suffix: "", label: "aboutStatEmployees" },
-  { value: 24, suffix: "/7", label: "aboutStatHours" },
+  { value: 7, suffix: "", label: "aboutStatDays" },
 ];
 
 const COUNT_DURATION_MS = 1600;
@@ -96,6 +98,9 @@ export const StudioAbout = () => {
             </div>
           ))}
         </dl>
+      </div>
+      <div className={styles.facts}>
+        <StudioFacts />
       </div>
     </section>
   );

@@ -12,6 +12,9 @@ export const SiteHeader = () => {
 
   return (
     <header className={styles.header}>
+      <a className={styles.skipLink} href="#main">
+        {t("skipToContent")}
+      </a>
       <Wordmark />
       <nav className={styles.navigation} aria-label={t("brandName")}>
         <Link href="/photo-video">{t("navPhoto")}</Link>

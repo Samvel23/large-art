@@ -44,8 +44,31 @@
   }
 }
 
+// Legal pages: always visible, also on mobile (consumer and personal data law information).
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 20px;
+
+  a {
+    display: inline-flex;
+    min-height: 32px;
+    align-items: center;
+    color: var(--color-muted);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  a:hover {
+    color: var(--color-ink);
+  }
+}
+
 .bottom {
-  margin-top: 25px;
+  margin-top: 16px;
   padding-top: 16px;
   border-top: 1px solid var(--color-border);
   color: var(--color-muted);
@@ -74,7 +97,8 @@
     gap: 4px 14px;
   }
 
-  .nav a {
+  .nav a,
+  .legal a {
     display: inline-flex;
     min-height: 44px;
     align-items: center;

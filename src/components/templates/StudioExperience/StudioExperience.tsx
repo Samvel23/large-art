@@ -23,7 +23,7 @@ export const StudioExperience = ({
   <div className={styles.page} id="top">
     <ScrollProgress />
     <SiteHeader />
-    <main>
+    <main id="main" tabIndex={-1}>
       {route === "home" ? (
         <StudioLanding pillars={data.pillars} partners={data.partners} />
       ) : (

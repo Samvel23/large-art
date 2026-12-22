@@ -1,0 +1,99 @@
+.facts {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.card {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: 14px;
+  padding: 19px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+
+  // Card titles stay small in every locale; out-specifies the global html[lang="hy"] h2 size.
+  .facts & h2,
+  .facts & h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    line-height: 1.3;
+  }
+}
+
+.hours {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+
+  div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  div:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  dt {
+    color: var(--color-muted);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  dd {
+    display: grid;
+    justify-items: end;
+    gap: 2px;
+    margin: 0;
+  }
+}
+
+.time {
+  font-size: 16px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.break {
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.payments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 7px 11px;
+    border: 1px solid var(--color-field-border);
+    font-size: 13px;
+    font-weight: 700;
+  }
+}
+
+.note {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media (max-width: 700px) {
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,8 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import { useState } from "react";
 import { useTranslation, type TTranslationKey } from "../../../i18n/LocaleProvider";
 import type { IStudioPartner } from "../../../types/studio";
+import { MotionToggle } from "../../molecules/MotionToggle/MotionToggle";
 import styles from "./StudioPartners.module.scss";
 
 interface IStudioPartnersProps {
@@ -22,6 +24,7 @@ const yearKeys: Record<Intl.LDMLPluralRule, TTranslationKey> = {
 export const StudioPartners = ({ partners }: IStudioPartnersProps) => {
   const { locale, t } = useTranslation();
   const pluralRules = new Intl.PluralRules(locale);
+  const [paused, setPaused] = useState(false);
 
   const describe = (partner: IStudioPartner): string =>
     partner.partnerYears === null
@@ -35,9 +38,14 @@ export const StudioPartners = ({ partners }: IStudioPartnersProps) => {
     <section className={styles.section} aria-labelledby="partners-title">
       <div className={styles.sectionHeading}>
         <h2 id="partners-title">{t("partnersTitle")}</h2>
+        <MotionToggle
+          paused={paused}
+          onToggle={() => setPaused((value) => !value)}
+          label={t("partnersTitle")}
+        />
       </div>
       {/* Three copies loop seamlessly on any screen width; only the first is read out. */}
-      <div className={styles.marquee}>
+      <div className={styles.marquee} data-paused={paused ? "" : undefined}>
         <div className={styles.track}>
           {[0, 1, 2].map((copy) => (
             <ul className={styles.list} key={copy} aria-hidden={copy > 0 ? true : undefined}>

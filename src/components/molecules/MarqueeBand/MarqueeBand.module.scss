@@ -1,3 +1,15 @@
+.wrap {
+  position: relative;
+}
+
+// Sits on the page edge below the tapes, clear of the rotated ends.
+.toggle {
+  position: absolute;
+  right: 12px;
+  bottom: 0;
+  z-index: 2;
+}
+
 .band {
   position: relative;
   display: grid;
@@ -41,6 +53,10 @@
   display: flex;
   width: max-content;
   animation: loop 55s linear infinite;
+
+  .band[data-paused] & {
+    animation-play-state: paused;
+  }
 }
 
 .group {

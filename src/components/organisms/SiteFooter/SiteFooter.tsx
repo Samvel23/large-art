@@ -2,6 +2,7 @@ import Link from "next/link";
 import { useTranslation } from "../../../i18n/LocaleProvider";
 import { Wordmark } from "../../atoms/Wordmark/Wordmark";
 import { Icon } from "../../atoms/Icon/Icon";
+import { SELLER_LEGAL_NAME } from "../../../lib/sellerInfo";
 import styles from "./SiteFooter.module.scss";
 
 export const SiteFooter = () => {
@@ -20,8 +21,14 @@ export const SiteFooter = () => {
         </nav>
         <p>{t("footerLine")}</p>
       </div>
+      <nav className={styles.legal} aria-label={t("footerLegalLabel")}>
+        <Link href="/legal">{t("footerLegal")}</Link>
+        <Link href="/credits">{t("footerCredits")}</Link>
+      </nav>
       <div className={styles.bottom}>
-        <span>{t("footerRights")}</span>
+        <span>
+          {t("footerRights")} · <span lang="hy">{SELLER_LEGAL_NAME}</span>
+        </span>
         <a href="#top">
           {t("brandName")} <Icon name="arrowUp" />
         </a>

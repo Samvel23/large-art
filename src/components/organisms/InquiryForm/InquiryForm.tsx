@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { useTranslation, type TTranslationKey } from "../../../i18n/LocaleProvider";
 import { isRealAttachment, validateAttachments } from "../../../lib/attachmentRules";
@@ -61,7 +62,7 @@ export const InquiryForm = ({
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (isDataMatrix && !consentAccepted) {
+    if (!consentAccepted) {
       setSubmissionState("error");
       return;
     }
@@ -107,6 +108,8 @@ export const InquiryForm = ({
           phone: field("phone"),
           message: field("message"),
           topic: field("topic"),
+          consent: consentAccepted,
+          website: field("website"),
         });
       }
 
@@ -213,16 +216,6 @@ export const InquiryForm = ({
             <span>{t("dataMatrixComment")}</span>
             <textarea name="comment" rows={5} maxLength={4000} />
           </label>
-          <label className={styles.consent}>
-            <input
-              type="checkbox"
-              name="consent"
-              required
-              checked={consentAccepted}
-              onChange={(event) => setConsentAccepted(event.target.checked)}
-            />
-            <span>{t("dataMatrixConsent")}</span>
-          </label>
         </>
       ) : (
         <>
@@ -246,6 +239,26 @@ export const InquiryForm = ({
           </label>
         </>
       )}
+      {/* Honeypot: hidden from people and assistive tech; bots that fill every field reveal themselves. */}
+      <div className={styles.honeypot} aria-hidden="true">
+        <label>
+          <span>{t("formHoneypotLabel")}</span>
+          <input name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
+        </label>
+      </div>
+      <p className={styles.privacyNote}>
+        {t("formPrivacyNote")} <Link href="/legal">{t("formLegalLink")}</Link>
+      </p>
+      <label className={styles.consent}>
+        <input
+          type="checkbox"
+          name="consent"
+          required
+          checked={consentAccepted}
+          onChange={(event) => setConsentAccepted(event.target.checked)}
+        />
+        <span>{t(isDataMatrix ? "dataMatrixConsent" : "formConsent")}</span>
+      </label>
       <button type="submit" disabled={submissionState === "sending" || Boolean(fileError)}>
         {submissionState === "sending" ? t("formSending") : t(submitKey)}
         {isDataMatrix ? null : <Icon name="arrowRight" />}

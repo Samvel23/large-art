@@ -7,7 +7,15 @@
 }
 
 .sectionHeading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
   @include mixins.section-heading;
+
+  button {
+    margin-bottom: 12px;
+  }
 
   // Section titles stay small in every locale; out-specifies the global html[lang="hy"] h2 size.
   .section & h2 {
@@ -22,7 +30,8 @@
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 
   &:hover .track,
-  &:focus-within .track {
+  &:focus-within .track,
+  &[data-paused] .track {
     animation-play-state: paused;
   }
 }

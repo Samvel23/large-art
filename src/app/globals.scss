@@ -136,6 +136,11 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 
+// Skip-link target (#main): focus moves there without outlining the whole page area.
+main[tabindex="-1"]:focus {
+  outline: 0;
+}
+
 button:focus-visible,
 a:focus-visible,
 [role="button"]:focus-visible {

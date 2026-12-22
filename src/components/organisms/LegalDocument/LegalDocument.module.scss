@@ -1,0 +1,201 @@
+@use "../../../styles/mixins";
+@use "../../../styles/variables" as vars;
+
+// Inner-page hero (docs/DESIGN_SYSTEM.md §3): full-bleed orange block, h1 and subtitle.
+.hero {
+  display: flex;
+  min-height: 300px;
+  align-items: center;
+  background: var(--color-orange);
+  color: var(--color-accent-text);
+}
+
+.heroContent {
+  min-width: 0;
+  width: min(900px, 100%);
+  padding: 64px vars.$page-gutter;
+
+  h1 {
+    overflow-wrap: break-word;
+    max-width: 780px;
+    margin: 0;
+    font-size: clamp(44px, 6.5vw, 84px);
+    font-weight: 900;
+    letter-spacing: -3px;
+    line-height: 0.95;
+  }
+}
+
+.subtitle {
+  max-width: 560px;
+  margin: 20px 0 0;
+  overflow-wrap: break-word;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.body {
+  display: grid;
+  min-width: 0;
+  max-width: calc(760px + 2 * #{vars.$page-gutter});
+  gap: 40px;
+  padding: 55px vars.$page-gutter 85px;
+}
+
+.meta {
+  display: grid;
+  gap: 8px;
+}
+
+
+.updated {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+.section {
+  display: grid;
+  min-width: 0;
+  gap: 14px;
+
+  // Section titles stay small in every locale; out-specifies the global html[lang="hy"] h2 size.
+  .body & h2 {
+    @include mixins.section-title;
+    margin: 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  p,
+  li {
+    max-width: 720px;
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-wrap: break-word;
+  }
+
+  ul {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding-left: 20px;
+  }
+
+  a {
+    color: var(--color-link);
+    font-weight: 700;
+  }
+}
+
+.links {
+  .section & {
+    padding-left: 0;
+    list-style: none;
+  }
+
+  a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+}
+
+
+.details {
+  display: grid;
+  margin: 0;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+
+  div {
+    display: grid;
+    grid-template-columns: minmax(140px, 220px) minmax(0, 1fr);
+    gap: 4px 18px;
+    padding: 13px 19px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  div:last-child {
+    border-bottom: 0;
+  }
+
+  dt {
+    color: var(--color-muted);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  dd {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  small {
+    color: var(--color-muted);
+    font-size: 12px;
+    font-weight: 500;
+  }
+}
+
+.tableWrap {
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-surface);
+  font-size: 14px;
+
+  th,
+  td {
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--color-border);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    color: var(--color-muted);
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  tr:last-child td {
+    border-bottom: 0;
+  }
+
+  code {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 700px) {
+  .hero {
+    min-height: 240px;
+  }
+
+  .heroContent {
+    padding: 48px 16px;
+
+    h1 {
+      letter-spacing: -1.5px;
+    }
+  }
+
+  .body {
+    padding: 40px 16px 56px;
+  }
+
+  .details div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -22,7 +22,7 @@ export const DataMatrixLanding = ({ data }: IDataMatrixLandingProps) => {
   return (
     <div className={styles.page} id="top">
       <SiteHeader />
-      <main>
+      <main id="main" tabIndex={-1}>
         <section className={styles.hero}>
           <div className={styles.heroCopy}>
             <h1>{t("dataMatrixTitle")}</h1>

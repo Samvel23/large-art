@@ -1,8 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import { useTranslation, type TTranslationKey } from "../../../i18n/LocaleProvider";
 import { useScrollProgress } from "../../../lib/motion";
 import { Icon } from "../../atoms/Icon/Icon";
+import { MotionToggle } from "../MotionToggle/MotionToggle";
 import styles from "./MarqueeBand.module.scss";
 
 const words: TTranslationKey[] = ["navPhoto", "navDesign", "navDataMatrix", "navStore", "navServices"];
@@ -39,11 +41,25 @@ export const MarqueeBand = () => {
   const { t } = useTranslation();
   const bandRef = useScrollProgress<HTMLDivElement>();
   const labels = words.map((key) => t(key));
+  const [paused, setPaused] = useState(false);
 
   return (
-    <div className={styles.band} ref={bandRef} aria-hidden="true">
-      <Tape className={styles.back} labels={labels} />
-      <Tape className={styles.front} labels={labels} />
+    <div className={styles.wrap}>
+      <div
+        className={styles.band}
+        ref={bandRef}
+        aria-hidden="true"
+        data-paused={paused ? "" : undefined}
+      >
+        <Tape className={styles.back} labels={labels} />
+        <Tape className={styles.front} labels={labels} />
+      </div>
+      <MotionToggle
+        className={styles.toggle}
+        paused={paused}
+        onToggle={() => setPaused((value) => !value)}
+        label={t("motionTapesLabel")}
+      />
     </div>
   );
 };
