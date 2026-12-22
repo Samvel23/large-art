@@ -105,6 +105,14 @@ export const StoreProductList = ({ page, query }: IStoreProductListProps) => {
         </nav>
       ) : null}
 
+      <aside className={styles.request} aria-labelledby="store-request-title">
+        <h3 id="store-request-title">{t("storeRequestTitle")}</h3>
+        <p>{t("storeRequestBody")}</p>
+        <Link href="/contacts#inquiry">
+          {t("storeRequestAction")} <Icon name="arrowRight" />
+        </Link>
+      </aside>
+
       <StoreProductDialog item={openItem} onClose={() => setOpenItem(null)} />
     </div>
   );

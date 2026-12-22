@@ -41,7 +41,10 @@ const ITEM_COLUMNS = `
   price.Price AS price
 `;
 
-const STORE_WHERE = "i.Category_id <> ? AND (i.Prod_serv IS NULL OR i.Prod_serv <> ?)";
+// Only priced items are offered: Trade and Services law Art. 9.7 requires a price on every item
+// shown for sale. Needs ITEM_FROM (the price join) in every query that uses it.
+const STORE_WHERE =
+  "i.Category_id <> ? AND (i.Prod_serv IS NULL OR i.Prod_serv <> ?) AND price.Price > 0";
 
 interface IItemRow extends RowDataPacket {
   Item_id: number;
@@ -136,12 +139,12 @@ const toItem = (row: IItemRow): ICatalogItem => {
 // Same digits-only rule as toGrade, applied in SQL so "5," and "5" filter together.
 const GRADE_SQL = "CAST(REGEXP_REPLACE(COALESCE(i.Dasaran, ''), '[^0-9]', '') AS UNSIGNED)";
 
-// Stock first, then the chosen price order; unpriced items always sink within their group.
+// Stock first, then the chosen price order (every store item has a price, see STORE_WHERE).
 const ORDER_BY: Record<TCatalogSort, string> = {
   default: "(COALESCE(stock.qty, 0) > 0) DESC, i.Is_promo DESC, i.Item_name, i.Item_id",
-  price_asc: `(COALESCE(stock.qty, 0) > 0) DESC, (price.Price IS NULL),
+  price_asc: `(COALESCE(stock.qty, 0) > 0) DESC,
     price.Price * (100 - i.Discount_percent) ASC, i.Item_name, i.Item_id`,
-  price_desc: `(COALESCE(stock.qty, 0) > 0) DESC, (price.Price IS NULL),
+  price_desc: `(COALESCE(stock.qty, 0) > 0) DESC,
     price.Price * (100 - i.Discount_percent) DESC, i.Item_name, i.Item_id`,
 };
 
@@ -150,15 +153,17 @@ const escapeLike = (value: string): string => value.replace(/[\\%_]/g, "\\$&");
 export const catalogRepository: ICatalogRepository = {
   getCategories: async () => {
     const [rows] = await getDb().query<ICategoryRow[]>(
-      `SELECT c.Category_id, c.Category_name, c.Category_rank, COUNT(i.Item_id) AS item_count
+      `SELECT c.Category_id, c.Category_name, c.Category_rank, COALESCE(counts.item_count, 0) AS item_count
        FROM categories c
-       LEFT JOIN items i
-         ON i.Category_id = c.Category_id
-         AND (i.Prod_serv IS NULL OR i.Prod_serv <> ?)
+       LEFT JOIN (
+         SELECT i.Category_id, COUNT(*) AS item_count
+         ${ITEM_FROM}
+         WHERE ${STORE_WHERE}
+         GROUP BY i.Category_id
+       ) counts ON counts.Category_id = c.Category_id
        WHERE c.Category_id <> ?
-       GROUP BY c.Category_id, c.Category_name, c.Category_rank
        ORDER BY c.Category_rank`,
-      [SERVICE_KIND, TEMP_CATEGORY_ID],
+      [TEMP_CATEGORY_ID, SERVICE_KIND, TEMP_CATEGORY_ID],
     );
 
     return rows.map(
@@ -275,7 +280,7 @@ export const catalogRepository: ICatalogRepository = {
   getFacets: async () => {
     const [rows] = await getDb().query<IFacetRow[]>(
       `SELECT i.Dasaran, i.Produced_by, COUNT(*) AS item_count
-       FROM items i
+       ${ITEM_FROM}
        WHERE ${STORE_WHERE}
        GROUP BY i.Dasaran, i.Produced_by`,
       [TEMP_CATEGORY_ID, SERVICE_KIND],

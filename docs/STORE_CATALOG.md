@@ -5,6 +5,7 @@ Source of truth for how the store reads the shop database. Code: `repositories/c
 ## What is sold online
 
 - Items with `Category_id <> 0` (0 = "temp", unsorted) and `Prod_serv <> 'Ծառայություն'` (services such as printing are not sold in the store).
+- Only items with a shelf price above 0 are shown (`price.Price > 0` in `STORE_WHERE`): the Trade and Services law (Art. 9.7) requires a price on every item offered, and the owner chose to hide unpriced items rather than show "price on request". This applies everywhere: lists, search index, single item (`/api/items/:id` answers 404), facets and category counts. The store ends with a "Not finding what you need?" note that links to the inquiry form. On the 2026-12-13 dump this hides 2 of 255 items.
 - Stock = `SUM(daily_cases.Q_ty)` per item (inputs positive, sales/returns negative). In stock = sum > 0.
 - Shelf price = `Price` of the item's latest `Status = 'input'` row in `daily_cases`. Final price = price x (100 - `Discount_percent`) / 100.
 - `Dasaran` (grade) mixes school grades 1-12 with internal codes (0, 25, 99) and stray commas ("5,"). Only digits are kept and only 1-12 count as a grade, in SQL (`GRADE_SQL`) and in JS (`toGrade`).
@@ -31,7 +32,7 @@ Everything is a parameterized SQL value or an in-memory comparison; user text ne
 ### Ordering
 
 - `default`: in stock first, promo first, then name.
-- `price_asc` / `price_desc`: in stock first, unpriced items last, then final price, then name.
+- `price_asc` / `price_desc`: in stock first, then final price, then name.
 - With `q` and `sort=default`, relevance decides (name match > author/details > fuzzy), ties broken by stock. With `q` and a price sort, price decides.
 
 ### Search
