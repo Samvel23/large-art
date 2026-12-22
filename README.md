@@ -26,6 +26,12 @@ npm run dev
   It uses the studio's scannable `public/datam.png` code; print specifications
   should be confirmed with the customer before production.
 
-The current inquiry adapter is in-memory demo storage. Replace it with a
-database-backed implementation before using the contact form in production.
+Inquiries (contact and Data Matrix forms) are emailed to `INQUIRY_TO`
+(info@largeart.org) through the hosting account's SMTP server; nothing is stored on
+the web server. Set the `SMTP_*` variables from `.env.example`; without them the form
+answers "temporarily unavailable" (503).
+
+Security regression tests: `npm run build && npm run test:security` (starts local
+servers and an in-process SMTP sink; nothing leaves the machine). The compliance
+audit and its open items are in `docs/COMPLIANCE_AUDIT.md`.
 SCSS must not use `rem` or `em` units, and TSX must not use inline styles.

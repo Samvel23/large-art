@@ -2,6 +2,8 @@
 // Usage (from the repo root): node scripts/generate-studio-art.mjs
 // Edit the `art` list (file name, Font Awesome icon, theme, layout) and rerun;
 // files are written to public/images/studio.
+// The icons are Font Awesome Free (CC BY 4.0), which requires credit and a note that they were
+// changed: every file carries ATTRIBUTION, and /credits says the same for visitors.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -9,6 +11,11 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import * as fa from "react-icons/fa6";
 import { svgPathBbox } from "svg-path-bbox";
+
+const ATTRIBUTION =
+  "<!-- Illustration (c) Large-art Studio. Contains a modified icon from Font Awesome Free 6 " +
+  "by Fonticons, Inc. (https://fontawesome.com), CC BY 4.0 " +
+  "(https://creativecommons.org/licenses/by/4.0/): rescaled, recoloured and combined with other shapes. -->";
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outDir = path.join(repo, "public/images/studio");
@@ -108,6 +115,7 @@ for (const [file, iconName, themeName, variant] of art) {
     `<g transform="translate(${(x + dx).toFixed(1)} ${(y + dy).toFixed(1)}) scale(${scale.toFixed(4)})" fill="${fill}">${icon.inner}</g>`;
 
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
+${ATTRIBUTION}
 <rect width="${W}" height="${H}" fill="${theme.bg}"/>
 <circle cx="${CENTER_X}" cy="${CENTER_Y}" r="${BLOB_RADIUS}" fill="${theme.blob}"/>
 ${spot(layout.spot, layout.spotAt, theme.accent)}
